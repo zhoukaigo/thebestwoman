@@ -21,9 +21,9 @@ export function rail(){
    <div class="years">${years.map(([num,title],i)=>`<button aria-pressed="${year===i}" data-y="${i}">${num}<small>${title}</small></button>`).join('')}</div>
    <div class="spread seat-label"><b>选择座位　·　${seats[seat]} ${windowSeat()?'靠窗':'过道'}</b><small>灰色已售</small></div>
    <div class="seats">${seats.map((s,i)=>`<button data-seat="${i}" ${[1,3,6].includes(i)?'disabled':''} aria-pressed="${seat===i}">${s}</button>`).join('')}</div>
-   <button class="dialog-action" id="board">检票上车　→</button>`:
+   <button class="dialog-action" id="board">检票上车</button>`:
    `<article>${[null,yr[2],yr[5+choice]+'\n\n'+exit,'站台上的大钟只走了七分钟。'+(choice===0?'他居然还在原地，手里有两杯刚买的热茶。':'下一站没有站名，只有一个撑伞的人冲她挥手。')+'\n\n“这趟车怎么这么慢？”\n“我在等你选一个愿意让我出现的年份。”'][part]}</article>
-   <div class="action-group">${part===3?`<button class="dialog-action" id="ticket">${icon('scroll')}保存纪念车票</button><button class="quiet-action" id="ride">再乘一次</button>`:part===1?yr.slice(3,5).map((s,i)=>`<button data-act="${i}" class="story-btn ${i?'':'major'}">${s}</button>`).join(''):`<button class="dialog-action" id="alight">${destination}　→</button>`}</div>${part===3?unlock('rail'):''}`}</div></section>
+   <div class="action-group">${part===3?`<button class="dialog-action" id="ticket">${icon('scroll')}保存纪念车票</button><button class="quiet-action" id="ride">再乘一次</button>`:part===1?yr.slice(3,5).map((s,i)=>`<button data-act="${i}" class="story-btn ${i?'':'major'}">${s}</button>`).join(''):`<button class="dialog-action" id="alight">${destination}</button>`}</div>${part===3?unlock('rail'):''}`}</div></section>
    <div class="rail-line">${['今天 18:00','海风站','晚霞站','昨天 18:07'].map((s,i)=>`<span class="${part>=i?'arrived':''}">${s}</span>`).join('')}</div>`
   const go=()=>{part++;run();window.scrollTo(0,0)}
   $$('[data-y]').forEach((b,i)=>b.onclick=()=>{year=i;run()})

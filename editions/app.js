@@ -1,3 +1,4 @@
+import {archive} from './epilogue.js'
 import {cinema} from './cinema.js'
 import {rail} from './rail.js'
 import {radio} from './radio.js'
@@ -20,5 +21,4 @@ start('THE BEST WOMAN','https://thebestwoman.top/',[
   {id:'stars',title:'家璐星座',desc:'点亮夜空 · 保存一张私人星图',mount:stars,color:'#081735'},
   {id:'post',title:'海风邮局',desc:'拆开来自不同年份的三封信',mount:post,color:'#f3efe0'},
   {id:'capsule',title:'偏心扭蛋社',desc:'转动旋钮 · 集齐六份偏心特权',mount:capsule,color:'#ffecae',art:'svg'}
-])
-
+],archive)

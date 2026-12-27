@@ -51,7 +51,7 @@ overlay.addEventListener('click',event => {
 overlay.addEventListener('close',()=>{ if (!overlay.open) overlay.replaceChildren() })
 
 // Each edition owns its listeners, animation frames and timers until navigation.
-export function start(brand, home, editions) {
+export function start(brand, home, editions, archive) {
   const key = home + '.saved'
   let current, leave, page=0
   const favorites = new Set(read(key, []))
@@ -78,12 +78,14 @@ export function start(brand, home, editions) {
       <a class="edition" href="#${e.id}" ${e===current?'aria-current="page"':''}>
       <img alt="" class="thumb" style="object-position:${e.pos||'center'}" src="assets/${e.id}.${e.art||'webp'}">
       <div><b>${e.title}</b><small>${e.desc}</small></div>${favorites.has(e.id)&&e!==current?icon('heart'):''}${e===current?icon('check'):''}</a>`).join('')}</nav>
+      ${page===0&&archive.count()?'<button class="saved-notes spread"><span>已收集的失落片段</span><span>'+archive.count()+' / 5</span></button>':''}
       <div class="edition-footer">
         <a href="${home}" target="_blank" rel="noopener">2022 原版</a>
         <button class="line" id="favorite"></button><button class="line" id="copy">${icon('link')}复制本版链接</button>
       </div>`,'chooser')
     $$('.volume button').forEach((b,i)=>b.onclick=()=>{page=i;openMenu()})
     $$('.edition').forEach(link=>link.addEventListener('click',()=>overlay.close()))
+    if($('.saved-notes'))$('.saved-notes').onclick=archive.open
     const favorite=$('#favorite')
     const sync=()=>{
       const liked=favorites.has(current.id)

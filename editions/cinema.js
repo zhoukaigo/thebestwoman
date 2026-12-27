@@ -28,17 +28,18 @@ export function cinema(){
    <p>最佳女主角邹家璐，<br>在正片里一秒钟都没出现。</p>
    <div class="action-group"><button id="play" class="story-btn major">${icon('play')}入场放映</button><button id="note" class="story-btn">评审团手记</button></div>
    <div class="cinema-data">互动短片　 /　 约 35 秒　 /　 3 种结局</div></article></div>
-   <article id="film-talk"><div class="eyebrow">IN CONVERSATION　/　01 APR 2026</div><h2>映后对谈</h2>${qas.map(([q,by,txt])=>`<details><summary>${q}</summary><b>${by}</b><p>${txt}</p></details>`).join('')}<small>映海国际电影节　·　四月一日虚构特映</small></article>`
+   <article id="film-talk"><div class="eyebrow">IN CONVERSATION　/　01 APR 2026</div><h2>映后对谈</h2>${qas.map(([q,by,txt])=>`<details><summary>${q}</summary><b>${by}</b><p>${txt}</p></details>`).join('')}<small>映海国际电影节　·　四月一日虚构特映</small><div class="mobile-extra"><button id="awards-list">本届获奖名单</button></div></article>`
    $('#after').onclick=()=>$('#film-talk').scrollIntoView()
    $('#film-list').onclick=()=>show(`<div class="micro">OFFICIAL SELECTION　·　2026</div><h2 id="dialog-title">主竞赛单元获奖名单</h2><p class="prose">最佳影片　《镜头以外》<br>最佳女主角　邹家璐<br>最佳摄影　邹家璐<br>最佳音响　侧门外的一场雨<br>终身成就奖　七排中间那把从不折起的椅子</p>`)
    $('#note').onclick=()=>show(`<div class="micro">JURY STATEMENT　/　特别授予</div><h2 id="dialog-title">致这部电影的引力</h2><p class="prose">我们逐帧检查了整部影片。玻璃里的倒影、玻璃外的雨、每一位演员的目光，都不约而同地偏向画面右侧约十五度。<br><br>那里坐着一个人。我们决定把世界最优秀女性奖，颁给能够让一部电影朝她倾斜的邹家璐。</p><button class="dialog-action" id="from-note">开始放映</button>`)
+   $('#awards-list').onclick=$('#film-list').onclick
    $('#play').onclick=play
  }
  function play(){
   overlay.close();stop();window.scrollTo(0,0)
   cut=0;source=2;music.currentTime=0;music.muted=false
-  stage.innerHTML=`<div class="projector"><header class="second-head"><button id="leave">←　返回影展</button></header><div class="framebox"><div id="film-image"></div><div id="caption" aria-live="polite"></div></div>
-   <div class="film-controls"><div id="film-track"><i></i></div><div class="spread"><button id="pause"></button><span class="eyebrow" id="reel"></span><button id="skip">下一幕 →</button><button aria-label="声音" id="mute"></button></div></div><div id="editing"></div></div>`
+  stage.innerHTML=`<div class="projector"><header class="second-head"><button id="leave">返回影展</button></header><div class="framebox"><div id="film-image"></div><div id="caption" aria-live="polite"></div></div>
+   <div class="film-controls"><div id="film-track"><i></i></div><div class="spread"><button id="pause"></button><span class="eyebrow" id="reel"></span><button id="skip">下一幕</button><button aria-label="声音" id="mute"></button></div></div><div id="editing"></div></div>`
   $('#leave').onclick=home
   $('#pause').onclick=()=>{if(running){stop();$('#pause').textContent='继续'}else resume()}
   const sound=()=>$('#mute').innerHTML=music.muted?'静音':icon('sound')+' 有声'

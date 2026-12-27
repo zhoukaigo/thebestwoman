@@ -46,7 +46,7 @@ export function radio(){
   $('#radio-show').innerHTML=`<div class="spread"><div class="eyebrow">18:0${done?7:assigned.size*2}　 /　已认领 ${assigned.size} / 3</div><button class="line" id="sound-on">${icon('sound')} ${on?'停止':'开声收听'}</button></div>
   ${done?`<h2>寻人启事，撤销了。</h2><p>最后一条留言来自邹家璐。“导播老师，刚才找伞的、找车的、找电影票的，都是我。我其实在找那个不敢说想见我的人。”</p><p>“刚才他来接我了。麻烦片尾报一下，他获得的是世界上最值得等七分钟的人奖。”</p>${unlock('radio')}<button id="reset-fm" class="quiet-action">再听一遍</button>`:
    channel<0?'<h2>沙沙……</h2><p>拖动红针，或点上方三个预置频率，接收一件被遗忘的声音。</p>':
-   found?`<h2>已认领　/　${channel===1?b[4]:b[3]}</h2><p>${b[5]}</p><button id="more" class="dialog-action">搜索下一台　→</button>`:
+   found?`<h2>已认领　/　${channel===1?b[4]:b[3]}</h2><p>${b[5]}</p><button id="more" class="dialog-action">搜索下一台</button>`:
    `<h2>谁把声音落在了这里？</h2><p id="hint">${caption?b[2]:'这里是邹家璐的晚间专场。请辨认三卷录音，找回最后一条被盖住的留言。'}</p>
    <div class="action-group"><button class="story-btn major" id="answer-a">${b[3]}</button><button class="story-btn" id="answer-b">${b[4]}</button><button id="hint-fm" class="quiet-action">${caption?'收起文字':'看声音描述'}</button></div>`}`
   $('#sound-on').onclick=$('#power').onclick=()=>{on=!on;play();render()}

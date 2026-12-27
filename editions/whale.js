@@ -24,11 +24,11 @@ export function whale(){
     <figure class="quarter appear" style="${quarter('whale',n)}" aria-label="${['屋顶上方的蓝鲸','时钟森林','打捞一颗太阳','骑鲸看日落'][n]}"></figure>
     <article class="appear"><div class="eyebrow">${n===3?'第四页　·　完':['第一页','第二页','第三页'][n]}　 /　 APRIL 01</div><h2>${title}</h2>
     ${note?`<p class="little-note">${note}</p>`:''}<p>${body}</p><p>${quote}</p>
-    ${n===3?`<div class="line book-actions"><button id="bind-book">翻阅我的故事 ↗</button><button id="reread">从头再读</button></div>${unlock('whale')}`:
-    `<div class="page-choices">${choices.map((s,i)=>`<button data-page="${i}" class="spread">${s}<span>→</span></button>`).join('')}</div>`}
+    ${n===3?`<div class="line book-actions"><button id="bind-book">翻阅我的故事</button><button id="reread">从头再读</button></div>${unlock('whale')}`:
+    `<div class="page-choices">${choices.map((s,i)=>`<button data-page="${i}" class="spread">${s}</button>`).join('')}</div>`}
     </article>
   </div>
-  <div class="spread binding"><button id="back" ${n?'':'disabled'}>← 上一页</button><div class="line">${[0,1,2,3].map(i=>`<i class="${i===n?'now':''}"></i>`).join('')}</div><span>邹家璐的大冒险</span></div>`
+  <div class="spread binding"><button id="back" ${n?'':'disabled'}>上一页</button><div class="line">${[0,1,2,3].map(i=>`<i class="${i===n?'now':''}"></i>`).join('')}</div><span>邹家璐的大冒险</span></div>`
   const turn=()=>{paint();window.scrollTo(0,0)}
   $('#back').onclick=()=>{pages.pop();turn()}
   $$('[data-page]').forEach((b,i)=>b.onclick=()=>{pages.push(i);turn()})
