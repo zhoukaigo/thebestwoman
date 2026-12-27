@@ -53,12 +53,13 @@ overlay.addEventListener('close',()=>{ if (!overlay.open) overlay.replaceChildre
 // Each edition owns its listeners, animation frames and timers until navigation.
 export function start(brand, home, editions) {
   const key = home + '.saved'
-  let current, leave
+  let current, leave, page=0
   const favorites = new Set(read(key, []))
   const route = () => {
     overlay.close()
     leave?.()
     current = editions.find(e => e.id === location.hash.slice(1)) || editions[0]
+    page=editions.indexOf(current)<5?0:1
     document.body.className = current.id
     document.title = current.title + ' · ' + brand
     $('meta[name="theme-color"]').content = current.color
@@ -69,7 +70,11 @@ export function start(brand, home, editions) {
   }
   switcher.innerHTML = icon('switch') + '切换版本'
   switcher.onclick = () => {
-    show(`<div class="micro">${brand}</div><h2 id="dialog-title">选择版本</h2><nav>${editions.map(e=>`
+    page=editions.indexOf(current)<5?0:1
+    openMenu()
+  }
+  function openMenu() {
+    show(`<div class="micro">${brand}</div><h2 id="dialog-title">选择版本</h2><div class="volume"><button aria-pressed="${page===0}">新作 · 消失的七分钟</button><button aria-pressed="${page===1}">第一辑</button></div><nav>${editions.slice(page*5,page*5+5).map(e=>`
       <a class="edition" href="#${e.id}" ${e===current?'aria-current="page"':''}>
       <img alt="" class="thumb" style="object-position:${e.pos||'center'}" src="assets/${e.id}.${e.art||'webp'}">
       <div><b>${e.title}</b><small>${e.desc}</small></div>${favorites.has(e.id)&&e!==current?icon('heart'):''}${e===current?icon('check'):''}</a>`).join('')}</nav>
@@ -77,6 +82,7 @@ export function start(brand, home, editions) {
         <a href="${home}" target="_blank" rel="noopener">2022 原版</a>
         <button class="line" id="favorite"></button><button class="line" id="copy">${icon('link')}复制本版链接</button>
       </div>`,'chooser')
+    $$('.volume button').forEach((b,i)=>b.onclick=()=>{page=i;openMenu()})
     $$('.edition').forEach(link=>link.addEventListener('click',()=>overlay.close()))
     const favorite=$('#favorite')
     const sync=()=>{
@@ -85,6 +91,7 @@ export function start(brand, home, editions) {
       favorite.setAttribute('aria-pressed', liked)
       favorite.innerHTML = icon('heart')+(liked?'已收藏':'收藏本版')
       const row=$('.edition[aria-current]')
+      if(!row)return
       const marker=$('.marker',row)
       if(liked&&!marker) row.insertAdjacentHTML('beforeend',`<span class="marker chosen center">${icon('heart')}</span>`)
       if(!liked) marker?.remove()
