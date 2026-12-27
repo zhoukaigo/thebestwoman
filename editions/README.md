@@ -1,22 +1,24 @@
 # THE BEST WOMAN · 2026 年四月一日特刊
 
-[世界最优秀女性奖试玩站](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/) · [2022 年原站](https://thebestwoman.top/)
+[世界最优秀女性奖 · 第三方预览](https://raw.githack.com/zhoukaigo/thebestwoman/preview-2026/thebestwoman.html) · [2022 年原站](https://thebestwoman.top/)
+
+[下载单文件 thebestwoman.html](https://github.com/zhoukaigo/thebestwoman/raw/refs/heads/preview-2026/thebestwoman.html) 后可用浏览器离线体验。图片、字体、脚本都已经内嵌。表格中的在线链接通过 raw.githack.com 读取公开的 preview-2026 分支，可能会出现确认页。单文件是本次快照，修改源码后不会自动更新。
 
 本目录为独立静态站点。原仓库根目录的首页、证书、二维码与 CNAME 保持原样。五个版本使用同一站点内的 URL 片段，链接可以直接打开，也支持浏览器返回。右上角可切换版本、收藏当前版本或复制链接。
 
 | 体验 | 玩法 |
 | --- | --- |
-| [世界最优秀女性奖](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#bloom) | 拆开提名信，下载 2026 年证书，查看首届原件 |
-| [封面人物](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#cover) | 点击或左右滑动翻页，打开杂志编辑批注 |
-| [家璐星座](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#stars) | 点亮八颗星，保存私人星图 |
-| [海风邮局](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#post) | 拆开三个年份的信，在浏览器生成回信图片 |
-| [偏心扭蛋社](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#capsule) | 转动旋钮收集六种不重复的特权券，解锁隐藏款 |
+| [世界最优秀女性奖](https://raw.githack.com/zhoukaigo/thebestwoman/preview-2026/thebestwoman.html#bloom) | 拆开提名信，下载 2026 年证书，查看首届原件 |
+| [封面人物](https://raw.githack.com/zhoukaigo/thebestwoman/preview-2026/thebestwoman.html#cover) | 点击或左右滑动翻页，打开杂志编辑批注 |
+| [家璐星座](https://raw.githack.com/zhoukaigo/thebestwoman/preview-2026/thebestwoman.html#stars) | 点亮八颗星，保存私人星图 |
+| [海风邮局](https://raw.githack.com/zhoukaigo/thebestwoman/preview-2026/thebestwoman.html#post) | 拆开三个年份的信，在浏览器生成回信图片 |
+| [偏心扭蛋社](https://raw.githack.com/zhoukaigo/thebestwoman/preview-2026/thebestwoman.html#capsule) | 转动旋钮收集六种不重复的特权券，解锁隐藏款 |
 
 ## 运行
 
 在包含 index.html 的目录下执行 `python3 -m http.server 8080`，访问 [本地预览](http://localhost:8080/)。代码使用 ES 模块，需要通过 HTTP 或 HTTPS 访问。可独立部署在任意子路径，无构建步骤，无需安装 npm 依赖。
 
-GitHub 分支把静态文件放在 `editions/`，试玩服务的静态输出目录名为 `dist/`。若日后将分支合并到默认分支并启用仓库根目录的 Pages 发布，访问 `/editions/` 即可。移动目录时保持素材和各模块的相对路径。
+GitHub 分支把静态文件放在 `editions/`。若日后将分支合并到默认分支并启用仓库根目录的 Pages 发布，访问 `/editions/` 即可。移动目录时保持素材和各模块的相对路径。
 
 ## 维护和验证
 
