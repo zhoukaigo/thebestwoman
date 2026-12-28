@@ -1,8 +1,4 @@
 /* Annual ceremony */
-.gala #switch{width:43px;height:43px;top:calc((var(--mast-height) - 43px)/2 + env(safe-area-inset-top));border:0}
-.gala #switch .icon{display:block;width:20px;height:20px}
-.gala #switch:hover{background:#ffffff16;transform:none}
-.gala .i-nameplate{padding-right:44px}
 .gala .i-identity small{font-size:.8rem}
 .gala .i-end .i-identity small{font-size:.76rem}
 .gala .i-mainnav{gap:clamp(32px,4.7vw,88px)}

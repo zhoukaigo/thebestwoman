@@ -1,6 +1,3 @@
-.volume{display:flex;margin:18px 0 0;padding:4px;border:1px solid #8884;border-radius:6px;gap:4px}
-.volume button{flex:1;padding:9px 5px;font-size:.88rem;border-radius:4px;opacity:.8}
-.volume button:first-child{flex:1.65}.volume button[aria-pressed=true]{font-weight:600;background:#8882;opacity:1}
 .note-list{margin-bottom:25px}.note-list>*{width:100%;border-top:1px solid #8884;padding:11px 0;font-size:.94rem}
 .note-list a{opacity:.73}.note-list>*:hover{text-decoration:underline}
 .evidence-link{font-size:.87rem;border-bottom:1px dotted;padding:10px 0;width:max-content;max-width:100%;letter-spacing:0}
@@ -16,7 +13,6 @@
 .story-btn.major{background:var(--press);color:var(--on-press,white);border-color:var(--press)}
 .story-btn:disabled{opacity:.48}
 @media(max-width:700px){.second-head{height:calc(68px + env(safe-area-inset-top))}.second-head h1,.second-head h2{font-size:1rem}.story-btn{padding:12px 16px}.eyebrow{font-size:.76rem}}
-@media(max-width:380px){.volume button{font-size:.81rem}.volume button:first-child{flex:2.2}#switch{font-size:.82rem;padding:0 10px}}
 
 /* cinema */
 .cinema{--bg:#f7ede2;--ink:#4b1615;--glass:#210b0be6;--switch-ink:#fff5e8;--edge:#eec29b8a;--press:#721e18;--paper:#fff5e7;--paper-ink:#461c17}
@@ -77,7 +73,5 @@
 .note-list a span{text-align:right}
 #pass input{border:1px solid #998d7b80;border-radius:3px;padding:10px;flex:1;min-width:0;background:transparent}#response-status{font-size:.9rem;margin-top:10px}#two-lines p{margin:8px 0;padding:8px 10px;background:#98866b19;border-radius:5px;width:fit-content}#two-lines p:nth-child(2n){margin-left:auto}
 
-.saved-notes{width:100%;font-size:.92rem;padding:9px 14px;margin:0 0 14px;background:#8882;border-radius:4px}
-@media(max-width:680px){#overlay.chooser .modal-inner{padding:25px 19px 20px}#overlay.chooser .edition{padding:10px 0}#overlay.chooser .volume{margin-top:12px}#overlay.chooser nav{margin:14px 0 6px}#overlay.chooser .edition b{font-size:1rem}}
 .mobile-extra{display:none}
 @media(max-width:850px){.mobile-extra{display:flex;flex-wrap:wrap;gap:24px;border-top:1px solid #8885;padding:24px var(--rail);font-size:.92rem}}

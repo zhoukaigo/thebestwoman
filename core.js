@@ -3,12 +3,10 @@ export const $$ = (selector, root = document) => [...root.querySelectorAll(selec
 export const stage = $('#stage')
 export const overlay = $('#overlay')
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const switcher = $('#switch'), notice = $('#notice')
+const notice = $('#notice')
 const paths = {
-  switch: '<rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/>',
   check: '<path d="M4 12l5 5L20 6"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
-  link: '<path d="M10 14l4-4m-6 2-2 2a4 4 0 0 0 6 6l4-4a4 4 0 0 0 0-6m0 2 2-2a4 4 0 0 0-6-6L8 8a4 4 0 0 0 0 6"/>',
   heart: '<path d="M12 21S2 15 2 8.5A5.5 5.5 0 0 1 12 5.6a5.5 5.5 0 0 1 10 2.9C22 15 12 21 12 21Z"/>',
   prize: '<circle cx="12" cy="9" r="6.7"/><path d="M8 14.5 6 22l6-3 6 3-2-7.5"/><circle cx="12" cy="9" r="3.5"/>',
   mail: '<rect x="2" y="5" width="20" height="14" rx="1.8"/><path d="m3 6 9 7 9-7"/>',
@@ -49,88 +47,6 @@ overlay.addEventListener('click',event => {
   if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) overlay.close()
 })
 overlay.addEventListener('close',()=>{ if (!overlay.open) overlay.replaceChildren() })
-
-// Each edition owns its listeners, animation frames and timers until navigation.
-export function start(brand, home, editions, archive) {
-  const key = home + '.saved'
-  let current, leave, page=0
-  const favorites = new Set(read(key, []))
-  const route = () => {
-    overlay.close()
-    leave?.()
-    current = editions.find(e => e.id === location.hash.slice(1).split("/")[0]) || editions[0]
-    page=Math.floor(editions.indexOf(current)/5)
-    document.body.className = current.id
-    document.title = current.title + ' · ' + brand
-    $('meta[name="theme-color"]').content = current.color
-    stage.replaceChildren()
-    stage.className = ''
-    leave = current.mount()
-    const label=isEnglish()?'Editions':'切换版本'
-    switcher.title=label
-    switcher.setAttribute('aria-label',label)
-    switcher.innerHTML = icon('switch') + (current.id==='gala'?'':label)
-    window.scrollTo(0, 0)
-  }
-  const isEnglish = () => document.documentElement.lang==='en'
-  switcher.onclick = () => {
-    page=Math.floor(editions.indexOf(current)/5)
-    openMenu()
-  }
-  function openMenu() {
-    const en=isEnglish()
-    show(`<div class="micro">${brand}</div><h2 id="dialog-title">${en?'Choose an edition':'选择版本'}</h2><div class="volume">${(en?['Award','Vol. 2','Vol. 1']:['颁奖官网','第二辑','第一辑']).map((v,i)=>`<button aria-pressed="${page===i}">${v}</button>`).join('')}</div><nav>${editions.slice(page*5,page*5+5).map(e=>`
-      <a class="edition" href="#${e.id}${en&&e.alt?'/en':''}" ${e===current?'aria-current="page"':''}>
-      <img alt="" class="thumb" style="object-position:${e.pos||'center'}" src="assets/${e.id}.${e.art||'webp'}">
-      <div><b>${en&&e.alt?e.alt:e.title}</b><small>${en&&e.alt?e.altDesc:e.desc}</small></div>${favorites.has(e.id)&&e!==current?icon('heart'):''}${e===current?icon('check'):''}</a>`).join('')}</nav>
-      ${page===1&&archive.count()?'<button class="saved-notes spread"><span>已收集的失落片段</span><span>'+archive.count()+' / 5</span></button>':''}
-      <div class="edition-footer">
-        <a href="2022.html" target="_blank" rel="noopener">${en?'2022 original':'2022 原版'}</a>
-        <button class="line" id="favorite"></button><button class="line" id="copy">${icon('link')}${en?'Copy link':'复制本版链接'}</button>
-      </div>`,'chooser')
-    $$('.volume button').forEach((b,i)=>b.onclick=()=>{page=i;openMenu()})
-    $$('.edition').forEach(link=>link.addEventListener('click',()=>overlay.close()))
-    if($('.saved-notes'))$('.saved-notes').onclick=archive.open
-    const favorite=$('#favorite')
-    const sync=()=>{
-      const liked=favorites.has(current.id)
-      favorite.classList.toggle('chosen',liked)
-      favorite.setAttribute('aria-pressed', liked)
-      favorite.innerHTML = icon('heart')+(en?(liked?'Saved':'Save'):(liked?'已收藏':'收藏本版'))
-      const row=$('.edition[aria-current]')
-      if(!row)return
-      const marker=$('.marker',row)
-      if(liked&&!marker) row.insertAdjacentHTML('beforeend',`<span class="marker chosen center">${icon('heart')}</span>`)
-      if(!liked) marker?.remove()
-    }
-    sync()
-    favorite.onclick = () => {
-      if(favorites.has(current.id)) favorites.delete(current.id)
-      else favorites.add(current.id)
-      save(key,[...favorites])
-      sync()
-    }
-    $('#copy').onclick = async () => {
-      const url = new URL(location.href)
-      if(!url.hash) url.hash = current.id
-      try {
-        await navigator.clipboard.writeText(url.href)
-        toast(en?'Link copied':'已复制本版链接')
-      } catch {
-        const field = document.createElement('input')
-        field.value=url.href
-        field.readOnly=true
-        field.setAttribute('aria-label','本版链接')
-        field.style.cssText='display:block;width:100%;margin-top:1em;padding:8px;color:#181818'
-        $('.modal-inner').append(field)
-        field.select()
-        toast('长按选中的地址即可复制')
-      }
-    }
-  }
-  window.addEventListener('hashchange',route)
-  route()
-}
 
 export function story(chapters, finish, index=0) {
   const [title, text, label]=chapters[index]

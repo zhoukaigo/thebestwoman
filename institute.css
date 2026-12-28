@@ -1,5 +1,4 @@
 /* Public editions. The older collections keep their own palettes and type. */
-.volume button:first-child{flex:1.12}
 .institution{
  --bg:#fffefa;--ink:#11273d;--accent:#7b5b26;--rule:#d8d8cf;--panel:#f2f1eb;
  --deep:#0d2137;--light:#f2d697;--muted:#596772;--paper:var(--bg);--paper-ink:var(--ink);
@@ -22,7 +21,7 @@
 .i-width{width:calc(100% - 2 * var(--outer));max-width:1298px;margin-inline:auto}
 .i-signet{width:64px;height:auto;color:var(--accent)}
 .i-nameplate,.i-identity,.i-utils,.i-mainnav,.i-actions,.i-sectionname,.i-disclosure{display:flex;align-items:center}
-.i-nameplate{justify-content:space-between;min-height:calc(var(--mast-height) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 128px 0 0}
+.i-nameplate{justify-content:space-between;min-height:calc(var(--mast-height) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
 .i-identity{gap:16px;width:fit-content}
 .i-identity strong,.i-identity small{display:block}
 .i-identity strong{font:600 var(--brand-size)/1.4 var(--title);letter-spacing:.06em}
@@ -31,10 +30,6 @@
 .i-utils{gap:4px}
 .i-find,.i-lang{width:45px;height:44px;display:grid;place-items:center;font-size:.91rem}
 .i-utils>*:hover{background:#87878723}
-.institution #switch{
- position:absolute;top:calc((var(--mast-height) - 38px) / 2 + env(safe-area-inset-top));
- right:var(--outer);border-radius:0;height:38px;width:112px;padding:0;font-size:.86rem;letter-spacing:.02em
-}
 .i-mast nav{border-block:1px solid var(--rule)}
 .i-mainnav{gap:clamp(25px,3.4vw,66px);overflow-x:auto;scrollbar-width:none}
 .i-mainnav::-webkit-scrollbar{display:none}
@@ -109,7 +104,6 @@
 .i-m .i-lead .i-btn:hover,.i-stage .i-btn:hover{background:#fff}
 .i-m .i-lead .i-link,.i-stage .i-link,.i-voice .i-link{color:#fff}
 .i-w.council .i-mast{background:var(--deep);color:#fff;--rule:#ffffff40;--accent:var(--light)}
-.i-w.council,.gala{--switch-ink:#fff;--edge:#ffffff6a}
 .i-w .i-lead{background:var(--panel);color:var(--deep)}
 .i-w .i-lead .i-photo{width:53%;left:auto;object-position:86% 50%}
 .i-w .i-lead::after{display:none}
@@ -282,7 +276,6 @@
 }
 @media(max-width:760px){
  .institution{--mast-height:79px;--brand-size:1.12rem;--pad:47px;--rail:20px}
- .i-nameplate{padding-right:92px}
  .i-identity{gap:8px}
  .i-identity .i-signet{width:43px}
  .i-identity strong{letter-spacing:.02em}
@@ -290,7 +283,6 @@
  .i-utils{gap:0}
  .i-utils>*{width:37px;font-size:.87rem}
  .i-find svg{width:19px}
- .institution #switch{width:88px;height:34px;top:calc((var(--mast-height) - 34px) / 2 + env(safe-area-inset-top));font-size:.8rem;gap:5px}
  .i-mainnav{width:100%;padding:0 var(--outer);gap:24px}
  .i-mainnav a{font-size:.89rem;padding-block:12px 10px}
  .i-kicker,.i-stamp{letter-spacing:.08em;font-size:.79rem}
@@ -384,10 +376,7 @@
  .i-disclosure{font-size:.76rem;align-items:flex-start}
 }
 @media(max-width:470px){
- .i-nameplate{padding-right:67px}
  .i-utils>*{width:33px}
- .institution #switch{width:64px;height:34px}
- .institution #switch .icon{display:none}
  .institution .i-nameplate .i-signet{width:37px}
  .i-identity strong{font-size:1.01rem;letter-spacing:0}
  .i-identity small{letter-spacing:.05em;font-size:.6rem}
@@ -417,7 +406,7 @@
  .i-fnav{font-size:.8rem}
 }
 @media print{
- .institution #switch,.i-mast nav,.i-utils,.i-endgrid,.i-crumb,.i-reading aside,.i-yearnav,.i-actions,.i-disclosure button{display:none!important}
+ .i-mast nav,.i-utils,.i-endgrid,.i-crumb,.i-reading aside,.i-yearnav,.i-actions,.i-disclosure button{display:none!important}
  .institution{--bg:white;--ink:black;--outer:0px;--pad:20px}
  .i-reading{display:block}
  .i-body p{font-size:12pt}
