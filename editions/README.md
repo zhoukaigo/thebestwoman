@@ -20,6 +20,12 @@
 - [配乐影集](./index.html#gala/album) · [评审档案](./index.html#gala/dossier) · [答辞全文](./index.html#gala/speech) · [典礼音乐](./index.html#gala/music)
 - 验证时检查五个新入口，切换中文与英文、查询年份与编号、查看公报、下载两种语言的 PDF、筛选新闻、打开原始证书，并测试直接打开深层链接。前两辑继续沿用下列地址片段。
 
+## 2026 年度证书
+
+- [奖章与证书](./index.html#gala/medal) 提供全英文横版 A4 PDF、高清 PNG 和透明背景 SVG 预览。双签和印章为本项目原创设计。[2022 年公报](./index.html#gala/2022) 仍展示旧版证书。
+- 配乐影集沿用原开场曲与六幅照片，可点缩略图或拖动进度条选段播放。旧的 #gala/film 和 #gala/en/film 地址会打开相应语言的影集。
+- 在 GitHub 的 editions 目录或试玩站的项目根目录运行 `python3 tools/diploma.py`。脚本从 records.js 读取姓名、奖项及授奖词，同时更新三种格式。需 Node.js 24、ReportLab、fonttools、PyMuPDF、pdftocairo 和字体文件，详见脚本开头。双语典礼册由 tools/ceremony-book.py 单独生成，tools/song.py 负责嵌入中文字体。
+
 ## 前两辑
 
 | 体验 | 玩法 |

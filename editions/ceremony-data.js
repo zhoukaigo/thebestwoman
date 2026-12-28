@@ -36,5 +36,5 @@ export const evening = {
   ],
   quote:5,
   sidenote:['一朵花的五层浮雕','Five planes of relief'],
-  detail:['沿章缘看去，外层花瓣几乎与底面相平，越靠近花心起伏越明显。第五届典礼的证书沿用山茶花纹样，内页以深蓝丝带装订。相同的花形也出现在节目册封面。','At the rim, the outermost petals lie nearly flush with the field. The relief rises towards the centre. The fifth diploma carries the camellia motif and is bound with midnight-blue ribbon. The floral design also appears on the cover of the programme.']
+  detail:['山茶花的浮雕从外缘向花心逐层加深。第五届证书以纤细的金线描出花瓣，花形也出现在评审主席与秘书长签名之间的金印上。','The relief deepens from the rim to the heart of the camellia. On the fifth diploma the petals are drawn in fine gold lines. The flower appears again in the seal between the signatures of the Jury Chair and the Secretary-General.']
 }

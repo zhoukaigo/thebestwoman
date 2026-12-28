@@ -41,8 +41,8 @@ export function ceremony(ctx) {
   const hall=tr(evening.hall)
   const bookRef=prize.code+'-2026-ceremony.pdf'
   const book=`<a class="i-link" href="assets/${bookRef}" download="${bookRef}">${t('下载典礼纪念册','Download the ceremony book')} <span>PDF</span></a>`
-  const playerButton=(i=0,label=t('播放典礼影集','Play photo essay'))=>`<button class="i-btn ev-play" data-film="${i}">${playIcon}${label}<small>01:00</small></button>`
-  const eveningPic=(i,title='')=>`<button class="ev-plate" data-film="${i}" aria-label="${t('查看照片','View photograph')} ${timecode[i]} · ${tr(evening.caption[i])}">${pic(frames[i],tr(evening.caption[i]))}<span>${title||timecode[i]}</span></button>`
+  const playerButton=(i=0,label=t('播放配乐影集','Play photo essay'))=>`<button class="i-btn ev-play" data-slide="${i}">${playIcon}${label}<small>01:00</small></button>`
+  const eveningPic=(i,title='')=>`<button class="ev-plate" data-slide="${i}" aria-label="${t('查看照片','View photograph')} ${timecode[i]} · ${tr(evening.caption[i])}">${pic(frames[i],tr(evening.caption[i]))}<span>${title||timecode[i]}</span></button>`
   const photos=()=>`<div class="ev-gallery">${frames.map((id,i)=>`<figure>${eveningPic(i)}<figcaption>${tr(evening.caption[i])}</figcaption>
     <a class="i-link" href="${path(id)}" download="${prize.code}-2026-${timecode[i].replace(':','')}.jpg">${t('下载照片','Download image')} · JPG</a></figure>`).join('')}</div>`
   const album=()=>`<div class="i-width i-page"><div class="i-crumb">${link('',t('首页','Home'))} / ${hall} / 2026</div>
@@ -62,7 +62,7 @@ export function ceremony(ctx) {
   const laureate=()=>`<section class="i-width ev-laureate i-section">
       <div><div class="i-kicker">${t('2026 年度获奖者','2026 Laureate')}</div><h2>${name}</h2>
       <p class="ev-meta">${nth(2026)}</p></div>
-      <div><blockquote>“${current.citation}”</blockquote><div class="i-actions">${link('2026',t('阅读授奖公报','Prize announcement'))}${link('report',labels.report)}${download()}</div></div>
+      <div><blockquote>“${current.citation}”</blockquote><div class="i-actions">${link('2026',t('阅读授奖公报','Prize announcement'))}${ctx.diploma}${download()}</div></div>
     </section>`
   const address=()=>`<section class="ev-address"><div class="i-width">
     ${pic('evening-2',tr(evening.caption[4]))}
@@ -70,7 +70,7 @@ export function ceremony(ctx) {
     <blockquote>“${speech[evening.quote]}”</blockquote>${link('speech',t('阅读致辞全文','Read the speech'))}</div>
     </div></section>`
   const assets=()=>`<section class="i-width i-section ev-pair">
-    <div>${pic('council',medal)}<div class="i-kicker">${t('颁授物','Insignia')}</div><h2>${medal}</h2><p>${tr(evening.detail)}</p>${link('medal',labels.medal)}</div>
+    <div>${pic('council',medal)}<div class="i-kicker">${t('颁授物','Insignia')}</div><h2>${medal}</h2><p>${tr(evening.detail)}</p><div class="i-actions">${link('medal',labels.medal)}${ctx.printDiploma}</div></div>
     <div>${pic('evening-0',t('典礼节目册','Printed programme'))}<div class="i-kicker">${t('出版物','Publications')}</div><h2>${t('典礼纪念册','Ceremony book')}</h2><p>${t('本届中英双语合订本，收录典礼程序、评审委员会颁授辞、获奖者答辞、开场曲导赏及典礼照片。','This bilingual edition includes the programme, the presentation and acceptance speeches, music notes and photographs from the ceremony.')}</p>${book}</div>
     </section>`
   const hero=()=>`<section class="i-stage ev-stage">${markup('gala',true)}<div class="i-gala-copy i-width">
@@ -140,11 +140,11 @@ export function bindEvening(en){
   })
   let release=()=>{}
   const inline=$('audio',stage)
-  $$('[data-film]',stage).forEach(button=>{
+  $$('[data-slide]',stage).forEach(button=>{
     button.onclick=()=>{
       inline?.pause()
       release()
-      const first=Number(button.dataset.film)
+      const first=Number(button.dataset.slide)
       const autoplay=button.classList.contains('ev-play')
       const time=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v%60)).padStart(2,'0')
       const photo=i=>tr(evening.caption[i])

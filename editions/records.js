@@ -4,7 +4,7 @@ export const record = {
   medal:['山茶花奖章','The Camellia Medal'],
   design:['正面采用盛放的山茶花。以不同高度的浅浮雕区分花瓣，花心保留细密的点刻。每届均沿用同一枚母模，背面分别镌刻获奖者姓名与届次。','The obverse bears a camellia in full bloom. Shallow planes of relief separate the petals around a finely stippled centre. The same die is used each year. The reverse records the laureate and the edition.'],
   history:[
-    [2022,'奖项创立，邹家璐成为首位获奖者。首届证书以中文颁发。','The award is founded. Zou Jialu receives the inaugural diploma in Chinese.'],
+    [2022,'奖项创立，邹家璐成为首位获奖者。首届证书以英文颁发。','The award is founded. Zou Jialu receives the inaugural diploma in English.'],
     [2023,'第二届起，年度名录收存评委会授奖词和经确认的事例摘要。','From the second edition the annual register preserves the citation and a verified account of the work.'],
     [2025,'第四届评审将受益者的独立陈述列为复核环节的必读材料。','The fourth jury requires an independent account from the person directly concerned at the review stage.'],
     [2026,'第五届典礼。创设以来的五份年度记录合编为中英文数字专辑。','The fifth ceremony. All five annual entries are brought together in a bilingual digital collection.']
@@ -28,7 +28,7 @@ export const record = {
       '六周后，导览册上出现了第二种笔迹。两人用一个下午走完了这场已经结束的展览。','Six weeks later a second hand appeared in the guide. The two spent an afternoon going through an exhibition that had already closed.'],
     [2022,'首届授奖','The inaugural award',
       '表彰她在日常相处中对他人心意的体察，以及给予真诚回应的能力。','For recognising the intentions of others in everyday encounters and responding with sincerity.',
-      '首届名录只收录一位获奖者。四月一日公布的中文证书完整记录了邹家璐的姓名与奖项全称，成为历届著录的依据。','The inaugural register contains a single entry. The Chinese diploma of 1 April preserves Zou Jialu’s full name and the title of the award, establishing the form of subsequent entries.',
+      '首届名录只收录一位获奖者。四月一日公布的英文证书完整记录了邹家璐的姓名与奖项全称，成为历届著录的依据。','The inaugural register contains a single entry. The English diploma of 1 April preserves Zou Jialu’s full name and the title of the award, establishing the form of subsequent entries.',
       '本届公开材料保留了颁授时的原版式。档案室另行著录日期及届次，以便与此后的年度记录相互参照。','The public file preserves the original layout. The archive supplies a date and edition for comparison with subsequent records.']
   ],
   review:[

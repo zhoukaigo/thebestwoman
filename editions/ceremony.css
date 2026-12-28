@@ -38,6 +38,7 @@
 .ev-story h2,.ev-pair h2,.ev-music h2{margin:.4em 0;font-size:clamp(1.6rem,2.7vw,2.75rem)}
 .ev-story .ev-text>p:first-of-type{font:500 clamp(1.18rem,1.65vw,1.57rem)/1.8 var(--title)}
 .ev-story .i-link,.ev-pair .i-link{margin-top:20px}
+.ev-pair .i-actions .i-link{margin-top:0}
 .ev-file{background:#fffef8;color:#342b22;border-top:3px double #a78d60;box-shadow:0 8px 32px #3222080b;padding:clamp(20px,3.1vw,52px);width:100%}
 .i-body .ev-file{margin:2.4rem 0;background:#f8f6ee}
 .ev-index{font:400 .84rem/1.6 var(--mono);letter-spacing:.13em;color:#73542d}
@@ -168,4 +169,3 @@
 }
 @media(prefers-reduced-motion:reduce){.ev-plate:hover img{transform:none}}
 @media print{.ev-play,.ev-tabs,.ev-rows a>span{display:none}}
-

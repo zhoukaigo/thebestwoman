@@ -5,6 +5,7 @@ Run from the Site checkout or an editions/ directory with this script in tools/.
 import json, subprocess, tempfile, sys, re
 from pathlib import Path
 import fitz
+from song import embed_song
 
 base=Path(sys.argv[1]) if len(sys.argv)>1 else Path('dist' if Path('dist').is_dir() else '.')
 extract="""
@@ -26,6 +27,7 @@ ch=Path(tmp.name)/'book.otf'
 chars=Path(tmp.name)/'alphabet.txt'
 chars.write_text(raw+'\n'+Path(__file__).read_text())
 subprocess.run(['pyftsubset','/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc','--font-number=2','--text-file='+str(chars),'--output-file='+str(ch),'--no-hinting','--layout-features='],check=True)
+ch=embed_song(ch)
 fonts={'Song':ch,'Roman':root/'LiberationSerif-Regular.ttf','Sans':root/'LiberationSans-Regular.ttf','Italic':root/'LiberationSerif-Italic.ttf'}
 measures={name:fitz.Font(fontfile=str(f)) for name,f in fonts.items()}
 def col(h):return tuple(i/255 for i in bytes.fromhex(h))
