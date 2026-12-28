@@ -1,12 +1,12 @@
 # THE BEST WOMAN · 世界最优秀女性奖
 
-[2022 年原站](https://thebestwoman.top/) · [年度颁授典礼](./index.html#gala)
+[2022 年原站](https://thebestwoman.top/2022.html) · [年度颁授典礼](https://thebestwoman.top/)
 
-原站与前两辑保留在各自的入口。独立静态目录 editions/ 内共有十五版，默认进入年度颁授典礼，可从页首右侧的四格图标切换、收藏和复制当前页面的直达链接。用 HTTP 服务打开本目录后，第三辑的五个站点入口如下。
+原站与前两辑保留在各自的入口。本站共有十五版，默认进入年度颁授典礼，可从页首右侧的四格图标切换、收藏和复制当前页面的直达链接。用 HTTP 服务打开本目录后，第三辑的五个站点入口如下。
 
 | 第三辑 | 主要内容 |
 | --- | --- |
-| [年度颁授典礼](./index.html#gala) | 典礼影集、评审附件、开场曲与双语纪念册 |
+| [年度颁授典礼](https://thebestwoman.top/) | 典礼影集、评审附件、开场曲与双语纪念册 |
 | [理事会公告](./index.html#council) | 年度决定、授奖词及奖项沿革 |
 | [评审委员会年报](./index.html#jury) | 调阅评委意见与审议日程 |
 | [数字档案馆](./index.html#register) | 检索历届名录与原始证书 |
@@ -24,7 +24,7 @@
 
 - [奖章与证书](./index.html#gala/medal) 提供全英文横版 A4 PDF、高清 PNG 和透明背景 SVG 预览。双签和印章为本项目原创设计。[2022 年公报](./index.html#gala/2022) 仍展示旧版证书。
 - 配乐影集沿用原开场曲与六幅照片，可点缩略图或拖动进度条选段播放。旧的 #gala/film 和 #gala/en/film 地址会打开相应语言的影集。
-- 在 GitHub 的 editions 目录或试玩站的项目根目录运行 `python3 tools/diploma.py`。脚本从 records.js 读取姓名、奖项及授奖词，同时更新三种格式。需 Node.js 24、ReportLab、fonttools、PyMuPDF、pdftocairo 和字体文件，详见脚本开头。双语典礼册由 tools/ceremony-book.py 单独生成，tools/song.py 负责嵌入中文字体。
+- 在项目根目录运行 `python3 tools/diploma.py`。脚本从 records.js 读取姓名、奖项及授奖词，同时更新三种格式。需 Node.js 24、ReportLab、fonttools、PyMuPDF、pdftocairo 和字体文件，详见脚本开头。双语典礼册由 tools/ceremony-book.py 单独生成，tools/song.py 负责嵌入中文字体。
 
 ## 前两辑
 
@@ -53,7 +53,7 @@
 
 在包含 index.html 的目录下执行 `python3 -m http.server 8080`，访问 [本地预览](http://localhost:8080/)。代码使用 ES 模块，需要通过 HTTP 或 HTTPS 访问。可独立部署在任意子路径，无构建步骤，无需安装 npm 依赖。
 
-GitHub 分支把静态文件放在 `editions/`，试玩服务的静态输出目录名为 `dist/`。若日后将分支合并到默认分支并启用仓库根目录的 Pages 发布，访问 `/editions/` 即可。移动目录时保持素材和各模块的相对路径。
+GitHub Pages 从 `master` 分支根目录发布。保留 `CNAME` 和 `.nojekyll`。`index.html` 直接加载年度典礼。`2022.html` 是原版首页，引用根目录中的旧图片。
 
 ## 维护和验证
 

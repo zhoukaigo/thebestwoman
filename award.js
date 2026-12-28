@@ -54,7 +54,7 @@ export function bloom(){
     </div>
     <div class="w-entry" aria-live="polite"></div>
   </section>
-  <footer class="w-foot spread"><span>THE BEST WOMAN　·　四月一日特别企划</span><a href="https://thebestwoman.top/">2022 原版</a></footer>`
+  <footer class="w-foot spread"><span>THE BEST WOMAN　·　四月一日特别企划</span><a href="2022.html">2022 原版</a></footer>`
   $('#citation').onclick=()=>story(nomination,print)
   $('#letter').onclick=()=>story(nomination,print,1)
   $('#print').onclick=print

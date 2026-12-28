@@ -85,7 +85,7 @@ export function start(brand, home, editions, archive) {
       <div><b>${en&&e.alt?e.alt:e.title}</b><small>${en&&e.alt?e.altDesc:e.desc}</small></div>${favorites.has(e.id)&&e!==current?icon('heart'):''}${e===current?icon('check'):''}</a>`).join('')}</nav>
       ${page===1&&archive.count()?'<button class="saved-notes spread"><span>已收集的失落片段</span><span>'+archive.count()+' / 5</span></button>':''}
       <div class="edition-footer">
-        <a href="${home}" target="_blank" rel="noopener">${en?'2022 original':'2022 原版'}</a>
+        <a href="2022.html" target="_blank" rel="noopener">${en?'2022 original':'2022 原版'}</a>
         <button class="line" id="favorite"></button><button class="line" id="copy">${icon('link')}${en?'Copy link':'复制本版链接'}</button>
       </div>`,'chooser')
     $$('.volume button').forEach((b,i)=>b.onclick=()=>{page=i;openMenu()})
