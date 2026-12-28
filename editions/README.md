@@ -1,21 +1,23 @@
 # THE BEST WOMAN · 世界最优秀女性奖
 
-[2022 年原站](https://thebestwoman.top/) · [颁奖官网](./index.html#council)
+[2022 年原站](https://thebestwoman.top/) · [年度颁授典礼](./index.html#gala)
 
-原站与前两辑保留在各自的入口。独立静态目录 editions/ 内共有十五版，可从页首切换、收藏和复制当前页面的直达链接。用 HTTP 服务打开本目录后，第三辑的五个站点入口如下。
+原站与前两辑保留在各自的入口。独立静态目录 editions/ 内共有十五版，默认进入年度颁授典礼，可从页首右侧的四格图标切换、收藏和复制当前页面的直达链接。用 HTTP 服务打开本目录后，第三辑的五个站点入口如下。
 
 | 第三辑 | 主要内容 |
 | --- | --- |
+| [年度颁授典礼](./index.html#gala) | 典礼影集、评审附件、开场曲与双语纪念册 |
 | [理事会公告](./index.html#council) | 年度决定、授奖词及奖项沿革 |
 | [评审委员会年报](./index.html#jury) | 调阅评委意见与审议日程 |
-| [年度颁授典礼](./index.html#gala) | 典礼程序、颁授辞与获奖者答辞 |
 | [数字档案馆](./index.html#register) | 检索历届名录与原始证书 |
 | [新闻中心](./index.html#media) | 报道资料、媒体问答与图片下载 |
 
-每版含中文及英文首页、五份年度公报、评审报告、日程、章程、典礼、两篇讲话、照片、奖章、名录、编目说明与新闻页。示例路径为 #council/2026、#gala/en/speech、#register/notes。原站保留其原始叙事，第三辑中的机构、场所、获奖事例和演讲为虚构创作。
+每版含中文及英文首页、五份年度公报、评审报告、日程、章程、典礼、两篇讲话、照片、奖章、名录、编目说明与新闻页。示例路径为 #council/2026、#gala/en/speech、#register/notes。
 
 - records.js 保存本站中英双语史料与创作文案。institute.js 管理本辑各页面，institute.css 管理版式，bulletin.js 在浏览器本地排版并生成单页图像型 A4 公报 PDF。
-- 五份 JPG 为本项目创作配图。图片可在新闻中心下载，原始证书可由馆藏页打开。无需外部服务。
+- ceremony-data.js 维护本届的中英双语稿件。ceremony.js 驱动图集、议程与档案附件。音乐仅在主动播放后载入，切换页面或关闭影集时停止播放。
+- 纪念册已随静态站点提供。修改稿件后，在本站目录执行 python3 tools/ceremony-book.py 重新生成双语 PDF。脚本依赖 Node.js 24、PyMuPDF、FontTools、Noto CJK、Liberation。站点运行不依赖这些工具。
+- [配乐影集](./index.html#gala/album) · [评审档案](./index.html#gala/dossier) · [答辞全文](./index.html#gala/speech) · [典礼音乐](./index.html#gala/music)
 - 验证时检查五个新入口，切换中文与英文、查询年份与编号、查看公报、下载两种语言的 PDF、筛选新闻、打开原始证书，并测试直接打开深层链接。前两辑继续沿用下列地址片段。
 
 ## 前两辑

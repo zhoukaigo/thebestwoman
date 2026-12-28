@@ -1,3 +1,5 @@
+import { ceremony as createCeremony, bindEvening } from './ceremony.js'
+import { evening } from './ceremony-data.js'
 import { $, $$, stage, show, overlay, toast } from './core.js'
 import { record as r } from './records.js'
 import { saveBulletin } from './bulletin.js'
@@ -38,7 +40,8 @@ export function issue(mode,hash) {
     charter:about, report:deliberations, programme:ceremony, archive:index, press:releases,
     speech:t('获奖致辞','Acceptance speech'), opening:t('颁授辞','Presentation address'),
     medal:t('奖章与证书','Medal & diploma'), photos:t('新闻图片','Press images'), protocol:t('评审日程','Selection calendar'),
-    notes:t('编目说明','About the register')
+    notes:t('编目说明','About the register'),
+    album:t('典礼影集','Photo album'),music:t('典礼音乐','Ceremony music'),dossier:t('评审档案','Jury file')
   }
   const descriptions={
     council:t('年度授奖公告','Prize announcement'),jury:t('评审委员会年报','Jury review'),
@@ -58,7 +61,7 @@ export function issue(mode,hash) {
   const sections={
     council:['archive','report','programme','charter','press'],
     jury:['report','protocol','charter','archive','press'],
-    gala:['programme','opening','speech','medal','archive'],
+    gala:['programme','opening','speech','album','archive'],
     register:['archive','notes','medal','charter','press'],
     media:['press','photos','archive','report','charter']
   }
@@ -67,8 +70,8 @@ export function issue(mode,hash) {
     <nav aria-label="${t('主导航','Main menu')}"><div class="i-width i-mainnav">${['',...sections[mode]].map(id=>`<a href="${href(id)}" ${id===page?'aria-current="page"':''}>${id?labels[id]:t('首页','Home')}</a>`).join('')}</div></nav></header>`
   const footer=`<footer class="i-end"><div class="i-width">
     <div class="i-endgrid"><div>${brand}<p>${t('创立于 ','Est. ')}${r.founded}${t(' 年','')} &nbsp; · &nbsp; ${council}</p></div>
-    ${[['charter','protocol','report','archive'],['programme','opening','speech','medal'],['press','photos','2026','notes']].map(ids=>`<div>${ids.map(id=>link(id,labels[id]||t('本届公报','Communiqué'),'i-fnav')).join('')}</div>`).join('')}</div>
-    <div class="i-disclosure"><span>${t('私人纪念作品。奖项、机构和评审叙事均属虚构，场景为创作配图。','A personal commemorative work. The award, institutions and proceedings are fictional. Images are illustrative.')}</span><button data-top>${t('返回顶部','Back to top')}</button></div></div></footer>`
+    ${[['charter','protocol','report','archive','dossier'],['programme','opening','speech','music','album'],['press','photos','2026','notes','medal']].map(ids=>`<div>${ids.map(id=>link(id,labels[id]||t('本届公报','Communiqué'),'i-fnav')).join('')}</div>`).join('')}</div>
+    <div class="i-disclosure"><span>© 2026 &nbsp; ${council}</span><button data-top>${t('返回顶部','Back to top')}</button></div></div></footer>`
   const yearRows=()=>years.map(a=>`<a class="i-row" href="${href(a.year)}" data-record><strong>${a.year}</strong><b>${name}</b><span>${a.title}</span><small>${serial(a.year)}</small></a>`).join('')
   const query=t('按年份、姓名或编号检索','Year, name or reference')
   const table=()=>`<div class="i-table"><label class="i-input">${lens}<input type="search" aria-label="${query}" placeholder="${query}" autocomplete="off"></label>
@@ -91,15 +94,7 @@ export function issue(mode,hash) {
   ]
   const timeline=arr=>`<div class="i-calendar">${arr.map(([when,event,info,p])=>`<div><time>${when}</time><div><h3>${event}</h3><p>${info}</p>${p?link(p,labels[p]):''}</div></div>`).join('')}</div>`
   const timeNote=t('2026 年 4 月 1 日 · 北京时间（UTC+8）','1 April 2026 · Beijing time (UTC+8)')
-  const hall=woman?t('室内乐厅','Chamber Hall'):t('大礼堂','Grand Auditorium')
-  const programme=[
-    ['18:00',t('公布获奖决定','Announcement'),t('新闻办公室宣读年度公报，同时开放年度卷宗。','The press office reads the communiqué and opens the annual file.')],
-    ['19:30',t('典礼开幕','Opening'),t('序奏。评审团及获奖者依次入席。','Instrumental prelude. The jury and laureate take their seats.')],
-    ['19:38',t('宣读评审意见','Statement of the jury'),t('评审委员会主席代表全体委员说明授奖依据。','The chair presents the jury’s findings on behalf of the members.'),'opening'],
-    ['19:50',t('授予奖章及证书','Presentation'),t(`向${name}颁授${medal}及本届署名证书。`,`Presentation of the medal and signed diploma to ${name}.`),'medal'],
-    ['20:00',t('获奖者答辞','Response'),t(`${name}致辞，现场提供英文传译。`,`Remarks by ${name}, with interpretation into English.`),'speech'],
-    ['20:15',t('礼成','Close'),t('终曲。获奖者与评委代表合影。','Postlude and formal photographs with the jury delegation.')]
-  ]
+  const hall=tr(evening.hall)
   const photoSet=(ids=paths)=>`<div class="i-pictures">${ids.map((id,i)=>`<figure>${markup(id)}<figcaption><small>${r.code} / ${id.toUpperCase()} / 26</small><h3>${tr(portraits[id])}</h3><a class="i-link" download="${r.code}-${id}-2026.jpg" href="assets/${id}.jpg">${t('下载图片','Download image')} · JPG</a></figcaption></figure>`).join('')}</div>`
   const diploma=`<button class="i-link" data-diploma>${t('查看 2022 年证书原件','View the 2022 diploma')}</button>`
   const gallery=()=>`<section class="i-width i-section i-feature">${markup('council')}<div>${title(t('藏品说明','Collection note'),medal)}<p>${tr(r.design)}</p>${link('medal',labels.medal)}</div></section>`
@@ -121,6 +116,7 @@ export function issue(mode,hash) {
   ]
   const questions=()=>`<div class="i-faq">${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`
   const news=[
+    ['04.02','album',t('发布','Releases'),t('2026 年度典礼影集及音乐选段','Ceremony photographs and opening music')],
     ['04.02','photos',t('发布','Releases'),t('颁奖典礼及奖章图片现已开放下载','Ceremony and medal photographs released')],
     ['04.01','speech',t('讲话','Speeches'),t(`${name}在颁授典礼上的答辞全文`,`Acceptance speech by ${name}`)],
     ['04.01','opening',t('讲话','Speeches'),t('评审委员会主席宣读颁授辞','Presentation address by the jury chair')],
@@ -136,7 +132,6 @@ export function issue(mode,hash) {
   const annual=()=>chapter(t('历届获奖者','Previous recipients'),t('年度档案','Annual files'),table()+link('notes',labels.notes))
   const historySection=()=>chapter(t('沿革','Milestones'),t('奖项历史','History of the prize'),history()+link('charter',t('查阅章程','Read the statutes')),'i-split')
   const pressIntro=()=>`<div class="i-stamp">${date()} &nbsp; · &nbsp; 10:00 UTC</div><h2>${headline(2026)}</h2><p>${current.citation}</p>${releaseBar()}`
-  const agendaHeading=t('典礼程序','Order of proceedings')
   const view={
     council:()=>`<section class="i-lead">${markup('council',true)}<div class="i-width i-ann"><div class="i-kicker">${t('年度授奖公告','Prize announcement')} &nbsp; · &nbsp; ${date()}</div>
         <h1>${en?`${r.prize[1]} 2026<br><em>${name}</em>`:woman?'邹家璐<small>获颁 2026 年度<br>世界最优秀女性奖</small>':'周凯获颁 2026 年度<br>世界最优秀男人奖'}</h1>
@@ -152,12 +147,7 @@ export function issue(mode,hash) {
         ${chapter(t('卷一','Part one'),t('评议摘录','Deliberations'),reportText())}
         ${chapter(t('卷二','Part two'),labels.protocol,timeline(stages)+link('charter',t('评议规则及表决方式','Statutes and voting procedure')),'i-split')}
         ${chapter(t('附录','Appendix'),t('相关出版物','Related publications'),cards([['register','archive'],['gala','opening'],['media','press']]))}`,
-    gala:()=>`<section class="i-stage">${markup('gala',true)}<div class="i-gala-copy i-width"><div class="i-kicker">${t('2026 年度','2026')} &nbsp; · &nbsp; ${hall}</div><h1>${prize}<br><em>${t('颁授典礼','Award Ceremony')}</em></h1>
-        <p>${date()} &nbsp; / &nbsp; 19:30</p><div class="i-actions">${btn('programme',t('查阅典礼程序','View programme'))}${link('speech',t(`${name}获奖致辞`,'Acceptance speech'))}</div></div></section>
-        <div class="i-width i-laureate"><div>${title(t('本届获奖者','Laureate'),name)}${link('2026',more)}</div>${quote()}</div>
-        ${chapter(timeNote,agendaHeading,timeline(programme),'i-split')}
-        <section class="i-voice"><div class="i-width">${seal}<blockquote>“${tr(r.address[1])}”</blockquote><p>${name} &nbsp; / &nbsp; ${labels.speech}</p>${link('speech',full)}</div></section>
-        ${gallery()}${chapter(t('文献','Documents'),t('典礼资料','Ceremony resources'),cards([['jury','opening'],['gala','photos'],['register','archive']]))}`,
+    gala:()=>event.home(),
     register:()=>`<section class="i-library"><div class="i-width"><div class="i-book">
         <div class="i-kicker">${t('馆藏目录','Collection catalogue')} &nbsp; · &nbsp; ${r.code} / A</div><h1>${t('获奖者名录','Laureate register')}</h1><p>${t('数字馆藏','Digital collection')} &nbsp; 2022 – 2026</p>${link('notes',labels.notes)}</div>${markup('register',true)}</div></section>
         <section class="i-width i-section i-searchbox">${table()}</section>
@@ -184,7 +174,9 @@ export function issue(mode,hash) {
     <p class="i-intro">${announcement(a)}</p><h2>${t('授奖词','Citation')}</h2><blockquote>“${a.citation}”</blockquote>
     <h2>${a.title}</h2>${copy(a)}<div class="i-actions">${download(a.year)}${a.year==='2022'?diploma:link('archive',index)}</div>
     <nav class="i-yearnav">${years.map(o=>`<a href="${href(o.year)}" ${o===a?'aria-current="page"':''}>${o.year}</a>`).join('')}</nav>`,a===current?['report','speech','archive','charter']:['archive','notes','charter'])
+  const event=createCeremony({en,t,tr,prize,name,medal,current,labels,nth,link,markup,chapter,newsroom,download,yearRows,paper,timeNote,href})
   const articles={
+    ...event.pages,
     report:()=>paper(`${r.code}/J/26 &nbsp; · &nbsp; ${date()}`,`${markup('jury',true)}<h2>${current.title}</h2>${copy(current)}${reportText()}<h2>${t('终审决定','Resolution')}</h2><p>${announcement(current)}</p><blockquote>${current.citation}</blockquote>`,['2026','protocol','charter','opening']),
     charter:()=>paper(`${council} &nbsp; · &nbsp; ${t('2026 年适用文本','2026 edition')}`,`${rules.map(([h,p],i)=>`<h2>${t(`第 ${i+1} 条`,`Art. ${i+1}`)} &nbsp; ${h}</h2><p>${p}</p>`).join('')}<h2>${t('奖项沿革','Prize history')}</h2>${history()}`,['protocol','report','archive']),
     protocol:()=>paper(`${t('秘书处','Secretariat')} / 2025–26`,`<p>${t('本届考察期自 2025 年 1 月 1 日至 12 月 31 日。下列时间均为北京时间，另有标明的除外。','Work undertaken between 1 January and 31 December 2025 was considered. All times are Beijing time unless otherwise stated.')}</p>${timeline(stages)}`,['charter','report','2026']),
@@ -195,23 +187,17 @@ export function issue(mode,hash) {
       <h2>${t('引用格式','Suggested citation')}</h2><p>${council} · ${headline(2026)} · ${serial(2026)} · ${date()}</p>${diploma}`,['archive','2022','charter']),
     medal:()=>paper(`${t('馆藏','Collection')} / ${r.code} / D`,`${markup('council',true)}<h2>${medal}</h2><p>${tr(r.design)}</p>
       <h2>${t('证书原件','Original diploma')}</h2><p>${years[4].lead}</p><button class="i-mat" data-diploma><img src="assets/2022.png" alt="${t('放大证书','Enlarge diploma')}"></button>${diploma}`,['2022','photos','notes']),
-    programme:()=>paper(hall+' / 2026',`${markup('gala',true)}<h2>${timeNote}</h2>${timeline(programme)}`,['opening','speech','medal','photos']),
-    speech:()=>paper(`${timeNote} / 20:00`,`<div class="i-dateline">${name} &nbsp; · &nbsp; ${hall}</div>${r.address.map(a=>`<p class="i-orator">${tr(a)}</p>`).join('')}<p>${t('（据现场发言整理）','Translated from the spoken Chinese.')}</p>`,['opening','programme','2026']),
-    opening:()=>paper(`${timeNote} / 19:38`,`<div class="i-dateline">${t('评审委员会主席','Chair of the jury')} &nbsp; · &nbsp; ${hall}</div><p>${t('各位来宾，晚上好。','Distinguished guests, good evening.')}</p>
-      <p>${woman?t('今晚，请各位想象两张摊在一起的地图。第一张告诉我们，一个人想去什么地方。第二张却让我们看见，她为身边那个人考虑了什么。','Tonight, picture two maps laid out side by side. One tells us where a person hoped to go. The other shows what she considered on behalf of the person beside her.'):t('今晚，我想从日历上被划掉的那一天讲起。若一项评选只记录抵达，那一天将是一片空白。我们决定先读一读那天晚上的记录。','I want to begin with a date crossed out on a calendar. In a record of arrivals, that day would be blank. We chose to begin with the record of that evening.')}</p>
-      <p>${tr(r.review[1].slice(2))}</p><p>${current.note}</p>
-      <p>${t(`${name}，请接受我们诚挚的祝贺。我谨代表${council}，向你颁授 2026 年度${prize}。`,`${name}, please accept our warm congratulations. On behalf of the ${council}, I present to you ${prize} 2026.`)}</p>`,['speech','programme','report']),
     press:()=>`<div class="i-width i-page"><div class="i-crumb">${link('',descriptions[mode])} / 2026</div><h1>${releases}</h1>${newsroom()}${releaseBar()}</div>${chapter(t('图库','Image library'),labels.photos,photoSet(['media','gala','council'])+link('photos',t('查看全部','View all')))}${chapter(t('出版规范','Editorial guide'),t('资料引用','Using the material'),questions(),'i-split')}`,
     photos:()=>`<div class="i-width i-page"><div class="i-crumb">${link('press',releases)} / 2026</div><h1>${labels.photos}</h1>
-      <p>${t('用于本纪念项目的场景创作图。引用请保留图片编号及图注。','Illustrations created for this commemorative project. Please retain the image reference and caption.')}</p>${photoSet()}${link('press',releases)}</div>`
+      <p>${t('引用请保留图片编号及图注。','Please retain the reference and caption when reproducing a photograph.')}</p>${photoSet()}<div class="i-actions">${link('album',labels.album)}${link('press',releases)}</div></div>`
   }
   const body=record?bulletin(record):page?articles[page]():view[mode]()
   const empty=t('没有匹配记录，请尝试姓名、年份或编号。','No results. Try a name, year or reference number.')
-  const entries=[...years.map(a=>[a.year,headline(a.year),serial(a.year)+' '+a.title+' '+a.citation+' '+r.name.join(' ')]),...Object.entries(labels).map(([id,label])=>[id,label,({report:current.lead,programme:hall,speech:name,medal,press:releases,protocol:stages.map(a=>a[1]).join(' '),charter:rules.map(a=>a[0]).join(' '),archive:index})[id]||''])]
+  const entries=[...years.map(a=>[a.year,headline(a.year),serial(a.year)+' '+a.title+' '+a.citation+' '+r.name.join(' ')]),...Object.entries(labels).map(([id,label])=>[id,label,({report:current.lead,programme:hall,speech:name+' '+tr(evening.speechTitle),album:hall,music:tr(evening.work),dossier:tr(evening.feature),medal,press:releases,protocol:stages.map(a=>a[1]).join(' '),charter:rules.map(a=>a[0]).join(' '),archive:index})[id]||''])]
   const search=`<h2 id="dialog-title">${t('站内检索','Search the site')}</h2><label class="i-input">${lens}<input type="search" placeholder="${query}" aria-label="${query}"></label><div class="i-hits">${entries.map(([id,label])=>link(id,label,'i-related')).join('')}</div><p role="status" hidden>${empty}</p>`
   const pdfData=y=>{
     const a=years.find(o=>o.year===y)
-    return {en,woman,prize,brand:r.prize[1],reference:serial(y),date:date(y),heading:headline(y),declaration:announcement(a),name,citation:a.citation,subject:a.title,notes:[a.lead,a.note],council,footer:t('私人纪念作品 · 虚构奖项','Private commemorative work · Fictional prize')}
+    return {en,woman,prize,brand:r.prize[1],reference:serial(y),date:date(y),heading:headline(y),declaration:announcement(a),name,citation:a.citation,subject:a.title,notes:[a.lead,a.note],council,footer:prize+'  ·  '+serial(y)}
   }
   return {en,search,entries,empty,heading,prize,pdfData,html:header+body+footer}
 }
@@ -264,5 +250,6 @@ export function institute(mode){
     catch{toast(t('请在浏览器中选择打印并另存为 PDF','Please use Print and save as PDF'))}
   })
   $('[data-top]',stage).onclick=()=>window.scrollTo(0,0)
-  return ()=>{document.documentElement.lang='zh-CN'}
+  const cleanup=bindEvening(model.en)
+  return ()=>{cleanup();document.documentElement.lang='zh-CN'}
 }

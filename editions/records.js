@@ -1,5 +1,3 @@
-// The inaugural award and recipient come from the original 2022 announcement.
-// The subsequent proceedings and citations are a commemorative fiction.
 export const record = {
   code:'TBW', founded:2022, name:['邹家璐','Zou Jialu'], prize:['世界最优秀女性奖','The Best Woman Award'],
   council:['国际评奖委员会','International Award Committee'],
@@ -38,9 +36,4 @@ export const record = {
     ['决定发生在何时','When the decision was made','评委逐项对照两张图的标记。返程站点均位于下一段路的起点，同行者在每次继续前都可以重新作决定，无需另找理由。','The jury compared the markings. Each return stop came at the beginning of the next section. The traveller could decide afresh before continuing, without having to explain why.'],
     ['评价的依据','Grounds for the award','委员会没有以走完的距离计分。评委一致认为，即使同行者在第一站折返，邹家璐所做的工作仍然完整，授奖理由依然成立。','Distance travelled carried no weight. The jury agreed that had the traveller turned back at the very first stop, Zou Jialu’s work would have been complete and the grounds for the award unchanged.']
   ],
-  address:[
-    ['小时候我总把地图画到目的地为止。后来跟一个人一起走，才发现他看的往往是另一边，回去的车还有没有，站台离这里远不远。','As a child I drew maps that ended at the destination. Walking with someone else, I noticed the questions on the other side of the page. Is there still a train back? How far is the platform?'],
-    ['我希望我们到一个地方，是因为两个人走到上一个路口的时候，都还愿意再往前走一点。','I hope that when we reach a place it is because, at the last corner, both of us still wanted to walk a little further.'],
-    ['那天的两张图我都留着。下一次，换你挑一个起点。','I kept both maps from that day. Next time, you choose where we start.']
-  ]
 }

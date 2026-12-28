@@ -66,7 +66,10 @@ export function start(brand, home, editions, archive) {
     stage.replaceChildren()
     stage.className = ''
     leave = current.mount()
-    switcher.innerHTML = icon('switch') + (isEnglish()?'Editions':'切换版本')
+    const label=isEnglish()?'Editions':'切换版本'
+    switcher.title=label
+    switcher.setAttribute('aria-label',label)
+    switcher.innerHTML = icon('switch') + (current.id==='gala'?'':label)
     window.scrollTo(0, 0)
   }
   const isEnglish = () => document.documentElement.lang==='en'
