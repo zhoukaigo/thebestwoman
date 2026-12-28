@@ -1,21 +1,37 @@
-# THE BEST WOMAN · 消失的七分钟
+# THE BEST WOMAN · 世界最优秀女性奖
 
-[世界最优秀女性奖试玩站](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/) · [2022 年原站](https://thebestwoman.top/)
+[2022 年原站](https://thebestwoman.top/) · [颁奖官网](./index.html#council)
 
-本目录为独立静态站点。原仓库根目录的首页、证书、二维码与 CNAME 保持原样。两辑共十个版本使用同一站点内的 URL 片段，链接可以直接打开，也支持浏览器返回。右上角可切换版本、收藏当前版本或复制链接。
+原站与前两辑保留在各自的入口。独立静态目录 editions/ 内共有十五版，可从页首切换、收藏和复制当前页面的直达链接。用 HTTP 服务打开本目录后，第三辑的五个站点入口如下。
+
+| 第三辑 | 主要内容 |
+| --- | --- |
+| [理事会公告](./index.html#council) | 年度决定、授奖词及奖项沿革 |
+| [评审委员会年报](./index.html#jury) | 调阅评委意见与审议日程 |
+| [年度颁授典礼](./index.html#gala) | 典礼程序、颁授辞与获奖者答辞 |
+| [数字档案馆](./index.html#register) | 检索历届名录与原始证书 |
+| [新闻中心](./index.html#media) | 报道资料、媒体问答与图片下载 |
+
+每版含中文及英文首页、五份年度公报、评审报告、日程、章程、典礼、两篇讲话、照片、奖章、名录、编目说明与新闻页。示例路径为 #council/2026、#gala/en/speech、#register/notes。原站保留其原始叙事，第三辑中的机构、场所、获奖事例和演讲为虚构创作。
+
+- records.js 保存本站中英双语史料与创作文案。institute.js 管理本辑各页面，institute.css 管理版式，bulletin.js 在浏览器本地排版并生成单页图像型 A4 公报 PDF。
+- 五份 JPG 为本项目创作配图。图片可在新闻中心下载，原始证书可由馆藏页打开。无需外部服务。
+- 验证时检查五个新入口，切换中文与英文、查询年份与编号、查看公报、下载两种语言的 PDF、筛选新闻、打开原始证书，并测试直接打开深层链接。前两辑继续沿用下列地址片段。
+
+## 前两辑
 
 | 体验 | 玩法 |
 | --- | --- |
-| [镜头以外](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#cinema) | 一位零出镜的影后，三种剪辑结局 |
-| [通往昨天的列车](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#rail) | 买一张没有售票日期的车票 |
-| [失物招领电台](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#radio) | 调频辨声，拼出一段遗失的录音 |
-| [未完成的肖像](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#portrait) | 亲手修复画布，查找底下的字 |
-| [鲸鱼借走了星期一](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#whale) | 一本由你改写结局的图画书 |
-| [世界最优秀女性奖](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#bloom) | 拆开提名信，下载 2026 年证书，查看首届原件 |
-| [封面人物](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#cover) | 点击或左右滑动翻页，打开杂志编辑批注 |
-| [家璐星座](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#stars) | 点亮八颗星，保存私人星图 |
-| [海风邮局](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#post) | 拆开三个年份的信，在浏览器生成回信图片 |
-| [偏心扭蛋社](https://thebestwoman-bloom.ivory-goose-3067.chatgpt.site/#capsule) | 转动旋钮收集六种不重复的特权券，解锁隐藏款 |
+| [镜头以外](./index.html#cinema) | 一位零出镜的影后，三种剪辑结局 |
+| [通往昨天的列车](./index.html#rail) | 买一张没有售票日期的车票 |
+| [失物招领电台](./index.html#radio) | 调频辨声，拼出一段遗失的录音 |
+| [未完成的肖像](./index.html#portrait) | 亲手修复画布，查找底下的字 |
+| [鲸鱼借走了星期一](./index.html#whale) | 一本由你改写结局的图画书 |
+| [世界最优秀女性奖](./index.html#bloom) | 拆开提名信，下载 2026 年证书，查看首届原件 |
+| [封面人物](./index.html#cover) | 点击或左右滑动翻页，打开杂志编辑批注 |
+| [家璐星座](./index.html#stars) | 点亮八颗星，保存私人星图 |
+| [海风邮局](./index.html#post) | 拆开三个年份的信，在浏览器生成回信图片 |
+| [偏心扭蛋社](./index.html#capsule) | 转动旋钮收集六种不重复的特权券，解锁隐藏款 |
 
 ## 消失的七分钟
 

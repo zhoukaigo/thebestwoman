@@ -37,7 +37,7 @@ export function save(key, value) {
 }
 export function show(content, kind = '') {
   overlay.className = kind
-  overlay.innerHTML = `<button class="close" aria-label="关闭">${icon('close')}</button><div class="modal-inner">${content}</div>`
+  overlay.innerHTML = `<button class="close" aria-label="${document.documentElement.lang==='en'?'Close':'关闭'}">${icon('close')}</button><div class="modal-inner">${content}</div>`
   $('.close',overlay).onclick = () => overlay.close()
   if (!overlay.open) overlay.showModal()
   else $('.close',overlay).focus({preventScroll:true})
@@ -58,30 +58,32 @@ export function start(brand, home, editions, archive) {
   const route = () => {
     overlay.close()
     leave?.()
-    current = editions.find(e => e.id === location.hash.slice(1)) || editions[0]
-    page=editions.indexOf(current)<5?0:1
+    current = editions.find(e => e.id === location.hash.slice(1).split("/")[0]) || editions[0]
+    page=Math.floor(editions.indexOf(current)/5)
     document.body.className = current.id
     document.title = current.title + ' · ' + brand
     $('meta[name="theme-color"]').content = current.color
     stage.replaceChildren()
     stage.className = ''
     leave = current.mount()
+    switcher.innerHTML = icon('switch') + (isEnglish()?'Editions':'切换版本')
     window.scrollTo(0, 0)
   }
-  switcher.innerHTML = icon('switch') + '切换版本'
+  const isEnglish = () => document.documentElement.lang==='en'
   switcher.onclick = () => {
-    page=editions.indexOf(current)<5?0:1
+    page=Math.floor(editions.indexOf(current)/5)
     openMenu()
   }
   function openMenu() {
-    show(`<div class="micro">${brand}</div><h2 id="dialog-title">选择版本</h2><div class="volume"><button aria-pressed="${page===0}">新作 · 消失的七分钟</button><button aria-pressed="${page===1}">第一辑</button></div><nav>${editions.slice(page*5,page*5+5).map(e=>`
-      <a class="edition" href="#${e.id}" ${e===current?'aria-current="page"':''}>
+    const en=isEnglish()
+    show(`<div class="micro">${brand}</div><h2 id="dialog-title">${en?'Choose an edition':'选择版本'}</h2><div class="volume">${(en?['Award','Vol. 2','Vol. 1']:['颁奖官网','第二辑','第一辑']).map((v,i)=>`<button aria-pressed="${page===i}">${v}</button>`).join('')}</div><nav>${editions.slice(page*5,page*5+5).map(e=>`
+      <a class="edition" href="#${e.id}${en&&e.alt?'/en':''}" ${e===current?'aria-current="page"':''}>
       <img alt="" class="thumb" style="object-position:${e.pos||'center'}" src="assets/${e.id}.${e.art||'webp'}">
-      <div><b>${e.title}</b><small>${e.desc}</small></div>${favorites.has(e.id)&&e!==current?icon('heart'):''}${e===current?icon('check'):''}</a>`).join('')}</nav>
-      ${page===0&&archive.count()?'<button class="saved-notes spread"><span>已收集的失落片段</span><span>'+archive.count()+' / 5</span></button>':''}
+      <div><b>${en&&e.alt?e.alt:e.title}</b><small>${en&&e.alt?e.altDesc:e.desc}</small></div>${favorites.has(e.id)&&e!==current?icon('heart'):''}${e===current?icon('check'):''}</a>`).join('')}</nav>
+      ${page===1&&archive.count()?'<button class="saved-notes spread"><span>已收集的失落片段</span><span>'+archive.count()+' / 5</span></button>':''}
       <div class="edition-footer">
-        <a href="${home}" target="_blank" rel="noopener">2022 原版</a>
-        <button class="line" id="favorite"></button><button class="line" id="copy">${icon('link')}复制本版链接</button>
+        <a href="${home}" target="_blank" rel="noopener">${en?'2022 original':'2022 原版'}</a>
+        <button class="line" id="favorite"></button><button class="line" id="copy">${icon('link')}${en?'Copy link':'复制本版链接'}</button>
       </div>`,'chooser')
     $$('.volume button').forEach((b,i)=>b.onclick=()=>{page=i;openMenu()})
     $$('.edition').forEach(link=>link.addEventListener('click',()=>overlay.close()))
@@ -91,7 +93,7 @@ export function start(brand, home, editions, archive) {
       const liked=favorites.has(current.id)
       favorite.classList.toggle('chosen',liked)
       favorite.setAttribute('aria-pressed', liked)
-      favorite.innerHTML = icon('heart')+(liked?'已收藏':'收藏本版')
+      favorite.innerHTML = icon('heart')+(en?(liked?'Saved':'Save'):(liked?'已收藏':'收藏本版'))
       const row=$('.edition[aria-current]')
       if(!row)return
       const marker=$('.marker',row)
@@ -107,10 +109,10 @@ export function start(brand, home, editions, archive) {
     }
     $('#copy').onclick = async () => {
       const url = new URL(location.href)
-      url.hash = current.id
+      if(!url.hash) url.hash = current.id
       try {
         await navigator.clipboard.writeText(url.href)
-        toast('已复制本版链接')
+        toast(en?'Link copied':'已复制本版链接')
       } catch {
         const field = document.createElement('input')
         field.value=url.href
