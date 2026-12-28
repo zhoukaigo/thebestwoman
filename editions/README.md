@@ -6,7 +6,7 @@
 
 | 第三辑 | 主要内容 |
 | --- | --- |
-| [年度颁授典礼](./index.html#gala) | 典礼影集、评审附件、开场曲与双语纪念册 |
+| [年度颁授典礼](./index.html#gala) | 典礼视频、年度证书、评审档案与双语纪念册 |
 | [理事会公告](./index.html#council) | 年度决定、授奖词及奖项沿革 |
 | [评审委员会年报](./index.html#jury) | 调阅评委意见与审议日程 |
 | [数字档案馆](./index.html#register) | 检索历届名录与原始证书 |
@@ -19,6 +19,27 @@
 - 纪念册已随静态站点提供。修改稿件后，在本站目录执行 python3 tools/ceremony-book.py 重新生成双语 PDF。脚本依赖 Node.js 24、PyMuPDF、FontTools、Noto CJK、Liberation。站点运行不依赖这些工具。
 - [配乐影集](./index.html#gala/album) · [评审档案](./index.html#gala/dossier) · [答辞全文](./index.html#gala/speech) · [典礼音乐](./index.html#gala/music)
 - 验证时检查五个新入口，切换中文与英文、查询年份与编号、查看公报、下载两种语言的 PDF、筛选新闻、打开原始证书，并测试直接打开深层链接。前两辑继续沿用下列地址片段。
+
+## 2026 年度典礼视频与证书
+
+- [典礼视频](./index.html#gala/film) 为一分钟的三维动画短片，带英语配音、管弦乐、观众掌声与中文字幕。film.js 管理播放器及章节。切换页面和关闭弹窗时会释放播放器。
+- 静态成片位于 assets/ceremony.mp4，采用 H.264、AAC，分辨率 1280 × 720，24 帧每秒。封面与可选英文字幕分别为 assets/ceremony-poster.jpg 和 assets/ceremony.en.vtt。成片与旧版图集各自独立。
+- [奖章与证书](./index.html#gala/medal) 提供 2026 年中英双语 PDF 和 PNG。原始证书仍可从 [2022 年公报](./index.html#gala/2022) 打开。运行 python3 tools/diploma.py 可从 records.js 重新排版本届证书，需要 Node.js 24、reportlab、PyMuPDF、fonttools、Noto Serif CJK 与 Liberation 字体。改动证书后需另行更新影片中的道具。
+- 可直接链接到英文版 #gala/en/film 与 #gala/en/medal。静态托管时为 .mp4 和 .vtt 分别使用 video/mp4 和 text/vtt，并启用字节范围请求以支持跳转。
+
+### 重新渲染
+
+在仓库的 editions 目录执行下列命令。站点直接播放已发布的成片，重新渲染只在修改影片时需要。
+
+```sh
+python3 -B tools/diploma.py
+python3 -B tools/remaster.py --frame 33 --output /tmp/proof.png
+python3 -B tools/remaster.py --output /tmp/ceremony.mp4
+```
+
+- 渲染器另需支持 OpenMP 的 g++、带 libx264 和 libass 的 FFmpeg、Noto Sans CJK SC。电影中的角色、灯光、服饰、道具、摄影机和动作均在 tools/ceremony.cpp 中定义。中文台词、字幕时间与姓名条在 tools/titles.ass。
+- 复用本站 MP4 的混音和 tools/dialogue.lip 中逐帧记录的说话幅度。单帧预览不叠加字幕。检查输出后再替换影片与封面。更换配音或讲话时长时需同步调整口型、字幕与章节。
+- tools/song.py 将证书和典礼册所用的中文字体子集转成 TrueType 后嵌入 PDF，便于不同阅读器正确显示。字体授权信息见 assets/OFL.txt。
 
 ## 前两辑
 

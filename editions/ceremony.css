@@ -169,3 +169,39 @@
 @media(prefers-reduced-motion:reduce){.ev-plate:hover img{transform:none}}
 @media print{.ev-play,.ev-tabs,.ev-rows a>span{display:none}}
 
+
+/* Film player shared by the dedicated page and the lightbox. */
+.ev-film{background:#101116;color:#fff;min-width:0}
+.ev-film video{width:100%;height:auto;aspect-ratio:16/9;display:block;object-fit:contain;background:#07080b}
+.ev-scenes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid #ffffff29}
+.ev-scenes button{padding:15px 6px 16px;border-right:1px solid #ffffff1f;font-size:1rem;border-top:2px solid transparent}
+.ev-scenes button:last-child{border-right:0}
+.ev-scenes button[aria-current]{border-top-color:#eed1a4;background:#272528;color:#ffe6bf}
+.ev-scenes button:hover,.ev-scenes button:focus-visible{background:#ffffff1d}
+.ev-scenes time{display:block;color:#d7c3a1;font:400 .82rem/1.4 var(--mono);margin-bottom:5px}
+.ev-filmbar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;color:#d6d2ca;gap:14px;flex-wrap:wrap;font-size:.9rem}
+.ev-film a{text-decoration:underline;text-underline-offset:4px;color:white}
+.ev-alert{padding:8px 18px 18px;text-align:center}
+.ev-screening{max-width:1080px}
+#overlay.ev-cinema{width:min(1100px,calc(100% - 22px),max(640px,calc(170dvh - 324px)))}
+.ev-cinema .ev-film video{max-height:calc(96dvh - 55px)}
+.ev-cinema .ev-topline{background:#101116}
+.i-body .i-mat img{width:100%;height:auto;max-height:none}
+.institution .paperwork img{width:100%;height:auto}
+.institution .paperwork a:focus-visible{outline-color:currentColor}
+@media(max-width:640px){
+  .ev-scenes button{padding:11px 0 13px;font-size:clamp(12px,3.5vw,15px);white-space:nowrap}
+  .ev-scenes button:lang(en){font-size:clamp(11px,3.15vw,13px)}
+  .ev-scenes:lang(en){grid-template-columns:.95fr 1.55fr 1fr 1.2fr .86fr}
+  .ev-scenes time{font-size:.74rem;margin-bottom:3px}
+  .ev-filmbar{font-size:.77rem;padding:14px 11px;gap:10px}
+  #overlay.ev-cinema{width:calc(100% - 12px)}
+  .ev-screening .ev-film{width:calc(100% + 2 * var(--outer));margin-inline:calc(-1 * var(--outer))}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #overlay.ev-cinema{width:min(100%,170dvh)}
+  .ev-cinema .ev-topline{height:41px}
+  .ev-cinema .ev-film video{max-height:calc(96dvh - 41px)}
+  #overlay.ev-cinema .close{top:2px}
+}
+.ev-address .ev-play{background:var(--light);color:var(--deep)}.ev-address .ev-play:hover{background:white}.ev-pair .i-actions .i-link{margin-top:0}

@@ -1,6 +1,7 @@
 import { $, $$, stage, show, overlay } from './core.js'
 import { record as prize } from './records.js'
 import { evening } from './ceremony-data.js'
+import { bindFilm, filmPage } from './film.js'
 
 const fifth = prize.code === 'TBW'
 const frames = ['evening-0','gala','evening-1','council','evening-2','evening-3']
@@ -41,12 +42,13 @@ export function ceremony(ctx) {
   const hall=tr(evening.hall)
   const bookRef=prize.code+'-2026-ceremony.pdf'
   const book=`<a class="i-link" href="assets/${bookRef}" download="${bookRef}">${t('下载典礼纪念册','Download the ceremony book')} <span>PDF</span></a>`
+  const screen=(seconds=0,label=t('播放典礼视频','Watch ceremony'))=>`<button type="button" class="i-btn ev-play" data-screen="${seconds}">${playIcon}${label}${seconds?'':'<small>01:00</small>'}</button>`
   const playerButton=(i=0,label=t('播放典礼影集','Play photo essay'))=>`<button class="i-btn ev-play" data-film="${i}">${playIcon}${label}<small>01:00</small></button>`
   const eveningPic=(i,title='')=>`<button class="ev-plate" data-film="${i}" aria-label="${t('查看照片','View photograph')} ${timecode[i]} · ${tr(evening.caption[i])}">${pic(frames[i],tr(evening.caption[i]))}<span>${title||timecode[i]}</span></button>`
   const photos=()=>`<div class="ev-gallery">${frames.map((id,i)=>`<figure>${eveningPic(i)}<figcaption>${tr(evening.caption[i])}</figcaption>
     <a class="i-link" href="${path(id)}" download="${prize.code}-2026-${timecode[i].replace(':','')}.jpg">${t('下载照片','Download image')} · JPG</a></figure>`).join('')}</div>`
   const album=()=>`<div class="i-width i-page"><div class="i-crumb">${link('',t('首页','Home'))} / ${hall} / 2026</div>
-    <h1>${labels.album}</h1><div class="i-actions">${playerButton()}${link('music',labels.music)}${book}</div>${photos()}</div>`
+    <h1>${labels.album}</h1><div class="i-actions">${screen()}${playerButton()}${link('music',labels.music)}${book}</div>${photos()}</div>`
   const score=()=>`<section class="i-width i-section ev-music">
     <figure>${eveningPic(2,t('演奏现场','Performance'))}</figure>
     <div><div class="i-kicker">${t('开场曲','Opening music')} &nbsp; / &nbsp; 19:30</div>
@@ -62,22 +64,22 @@ export function ceremony(ctx) {
   const laureate=()=>`<section class="i-width ev-laureate i-section">
       <div><div class="i-kicker">${t('2026 年度获奖者','2026 Laureate')}</div><h2>${name}</h2>
       <p class="ev-meta">${nth(2026)}</p></div>
-      <div><blockquote>“${current.citation}”</blockquote><div class="i-actions">${link('2026',t('阅读授奖公报','Prize announcement'))}${link('report',labels.report)}${download()}</div></div>
+      <div><blockquote>“${current.citation}”</blockquote><div class="i-actions">${link('2026',t('阅读授奖公报','Prize announcement'))}${ctx.diploma}${download()}</div></div>
     </section>`
   const address=()=>`<section class="ev-address"><div class="i-width">
     ${pic('evening-2',tr(evening.caption[4]))}
     <div><div class="i-kicker">${name} &nbsp; / &nbsp; ${labels.speech}</div>
-    <blockquote>“${speech[evening.quote]}”</blockquote>${link('speech',t('阅读致辞全文','Read the speech'))}</div>
+    <blockquote>“${speech[evening.quote]}”</blockquote><div class="i-actions">${screen(35.96,t('观看获奖感言','Watch the speech'))}${link('speech',t('阅读致辞全文','Read the speech'))}</div></div>
     </div></section>`
   const assets=()=>`<section class="i-width i-section ev-pair">
-    <div>${pic('council',medal)}<div class="i-kicker">${t('颁授物','Insignia')}</div><h2>${medal}</h2><p>${tr(evening.detail)}</p>${link('medal',labels.medal)}</div>
+    <div>${pic('council',medal)}<div class="i-kicker">${t('颁授物','Insignia')}</div><h2>${medal}</h2><p>${tr(evening.detail)}</p><div class="i-actions">${link('medal',labels.medal)}${ctx.printDiploma}</div></div>
     <div>${pic('evening-0',t('典礼节目册','Printed programme'))}<div class="i-kicker">${t('出版物','Publications')}</div><h2>${t('典礼纪念册','Ceremony book')}</h2><p>${t('本届中英双语合订本，收录典礼程序、评审委员会颁授辞、获奖者答辞、开场曲导赏及典礼照片。','This bilingual edition includes the programme, the presentation and acceptance speeches, music notes and photographs from the ceremony.')}</p>${book}</div>
     </section>`
   const hero=()=>`<section class="i-stage ev-stage">${markup('gala',true)}<div class="i-gala-copy i-width">
     <div class="i-kicker">${t('2026 年度','2026')} &nbsp; · &nbsp; ${hall}</div>
     <h1>${award}<br><em>${t('颁授典礼','Award Ceremony')}</em></h1>
     <p>${t('2026 年 4 月 1 日','1 April 2026')} &nbsp; / &nbsp; 19:30</p>
-    <div class="i-actions">${playerButton()}${link('programme',t('查阅典礼程序','View programme'))}</div>
+    <div class="i-actions">${screen()}${link('programme',t('查阅典礼程序','View programme'))}</div>
     </div></section>`
   const highlights=()=>chapter(t('影像档案','Photographs'),labels.album,`<div class="ev-strip">${(fifth?[0,1,5]:[0,2,5]).map(i=>eveningPic(i)).join('')}</div><div class="i-actions">${link('album',t('浏览全部照片','Explore the photographs'))}${link('photos',labels.photos)}</div>`)
   const agenda=()=>chapter(t('4 月 1 日 · 北京时间','1 April · Beijing time'),t('典礼程序','Programme'),timeline()+book,'ev-agenda')
@@ -86,11 +88,12 @@ export function ceremony(ctx) {
       score()+highlights()+assets()+archive()+chapter(t('新闻办公室','Press office'),t('典礼报道','Ceremony coverage'),newsroom()+link('press',labels.press),'i-split')
   const paragraphs=lines=>lines.map(line=>`<p>${line}</p>`).join('')
   const pages={
+    film:()=>filmPage(ctx),
     programme:()=>`<div class="i-width i-page ev-program"><div class="i-crumb">${link('',t('首页','Home'))} / ${hall}</div>
-      <h1>${labels.programme}</h1><div class="ev-meta">${timeNote}</div><div class="i-actions">${playerButton()}${book}</div>${timeline()}</div>${score()}`,
+      <h1>${labels.programme}</h1><div class="ev-meta">${timeNote}</div><div class="i-actions">${screen()}${book}</div>${timeline()}</div>${score()}`,
     opening:()=>paper(timeNote+' / 19:38',`<div class="i-dateline">${t('评审委员会主席','Chair of the jury')} · ${hall}</div>${paragraphs(presentation)}${book}`,['speech','dossier','programme','report']),
     speech:()=>paper(timeNote+' / 20:00',`${pic('evening-2',tr(evening.caption[4]),true)}<h2>${tr(evening.speechTitle)}</h2>
-      <div class="i-dateline">${name} &nbsp; · &nbsp; ${hall}</div>${paragraphs(speech)}${book}`,['opening','album','programme','2026']),
+      <div class="i-dateline">${name} &nbsp; · &nbsp; ${hall}</div>${screen(35.96,t('观看获奖感言','Watch the speech'))}${paragraphs(speech)}${book}`,['opening','album','programme','2026']),
     music:()=>paper(timeNote+' / 19:30',`${pic('evening-1',tr(evening.caption[2]),true)}<h2>${tr(evening.work)}</h2>
       <div class="ev-meta">${tr(evening.forces)} · 01:00</div>
       <audio controls preload="metadata" aria-label="${tr(evening.work)}" src="assets/prelude.mp3"></audio>
@@ -140,6 +143,7 @@ export function bindEvening(en){
   })
   let release=()=>{}
   const inline=$('audio',stage)
+  const detachFilm=bindFilm(en,()=>{release();inline?.pause()})
   $$('[data-film]',stage).forEach(button=>{
     button.onclick=()=>{
       inline?.pause()
@@ -219,5 +223,5 @@ export function bindEvening(en){
       if(autoplay)resume()
     }
   })
-  return ()=>{release();inline?.pause()}
+  return ()=>{detachFilm();release();inline?.pause()}
 }

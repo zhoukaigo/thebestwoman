@@ -41,7 +41,7 @@ export function issue(mode,hash) {
     speech:t('获奖致辞','Acceptance speech'), opening:t('颁授辞','Presentation address'),
     medal:t('奖章与证书','Medal & diploma'), photos:t('新闻图片','Press images'), protocol:t('评审日程','Selection calendar'),
     notes:t('编目说明','About the register'),
-    album:t('典礼影集','Photo album'),music:t('典礼音乐','Ceremony music'),dossier:t('评审档案','Jury file')
+    film:t('典礼视频','Ceremony film'),album:t('典礼影集','Photo album'),music:t('典礼音乐','Ceremony music'),dossier:t('评审档案','Jury file')
   }
   const descriptions={
     council:t('年度授奖公告','Prize announcement'),jury:t('评审委员会年报','Jury review'),
@@ -61,7 +61,7 @@ export function issue(mode,hash) {
   const sections={
     council:['archive','report','programme','charter','press'],
     jury:['report','protocol','charter','archive','press'],
-    gala:['programme','opening','speech','album','archive'],
+    gala:['film','programme','speech','medal','archive'],
     register:['archive','notes','medal','charter','press'],
     media:['press','photos','archive','report','charter']
   }
@@ -70,7 +70,7 @@ export function issue(mode,hash) {
     <nav aria-label="${t('主导航','Main menu')}"><div class="i-width i-mainnav">${['',...sections[mode]].map(id=>`<a href="${href(id)}" ${id===page?'aria-current="page"':''}>${id?labels[id]:t('首页','Home')}</a>`).join('')}</div></nav></header>`
   const footer=`<footer class="i-end"><div class="i-width">
     <div class="i-endgrid"><div>${brand}<p>${t('创立于 ','Est. ')}${r.founded}${t(' 年','')} &nbsp; · &nbsp; ${council}</p></div>
-    ${[['charter','protocol','report','archive','dossier'],['programme','opening','speech','music','album'],['press','photos','2026','notes','medal']].map(ids=>`<div>${ids.map(id=>link(id,labels[id]||t('本届公报','Communiqué'),'i-fnav')).join('')}</div>`).join('')}</div>
+    ${[['charter','protocol','report','archive','dossier'],['programme','film','opening','speech','music','album'],['press','photos','2026','notes','medal']].map(ids=>`<div>${ids.map(id=>link(id,labels[id]||t('本届公报','Communiqué'),'i-fnav')).join('')}</div>`).join('')}</div>
     <div class="i-disclosure"><span>© 2026 &nbsp; ${council}</span><button data-top>${t('返回顶部','Back to top')}</button></div></div></footer>`
   const yearRows=()=>years.map(a=>`<a class="i-row" href="${href(a.year)}" data-record><strong>${a.year}</strong><b>${name}</b><span>${a.title}</span><small>${serial(a.year)}</small></a>`).join('')
   const query=t('按年份、姓名或编号检索','Year, name or reference')
@@ -96,7 +96,9 @@ export function issue(mode,hash) {
   const timeNote=t('2026 年 4 月 1 日 · 北京时间（UTC+8）','1 April 2026 · Beijing time (UTC+8)')
   const hall=tr(evening.hall)
   const photoSet=(ids=paths)=>`<div class="i-pictures">${ids.map((id,i)=>`<figure>${markup(id)}<figcaption><small>${r.code} / ${id.toUpperCase()} / 26</small><h3>${tr(portraits[id])}</h3><a class="i-link" download="${r.code}-${id}-2026.jpg" href="assets/${id}.jpg">${t('下载图片','Download image')} · JPG</a></figcaption></figure>`).join('')}</div>`
-  const diploma=`<button class="i-link" data-diploma>${t('查看 2022 年证书原件','View the 2022 diploma')}</button>`
+  const diploma=`<button class="i-link" data-diploma="2026">${t('查看 2026 年证书','View the 2026 diploma')}</button>`
+  const original=`<button class="i-link" data-diploma="2022">${t('查看 2022 年证书原件','View the 2022 diploma')}</button>`
+  const printDiploma=`<a class="i-link" href="assets/diploma-2026.pdf" download="${r.code}-D-2026.pdf">${t('下载授奖证书','Download diploma')} <span>PDF</span></a>`
   const gallery=()=>`<section class="i-width i-section i-feature">${markup('council')}<div>${title(t('藏品说明','Collection note'),medal)}<p>${tr(r.design)}</p>${link('medal',labels.medal)}</div></section>`
 
 
@@ -116,7 +118,7 @@ export function issue(mode,hash) {
   ]
   const questions=()=>`<div class="i-faq">${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`
   const news=[
-    ['04.02','album',t('发布','Releases'),t('2026 年度典礼影集及音乐选段','Ceremony photographs and opening music')],
+    ['04.02','film',t('发布','Releases'),t('2026 年度颁授典礼视频及获奖致辞选段','Ceremony film with excerpts from the acceptance speech')],
     ['04.02','photos',t('发布','Releases'),t('颁奖典礼及奖章图片现已开放下载','Ceremony and medal photographs released')],
     ['04.01','speech',t('讲话','Speeches'),t(`${name}在颁授典礼上的答辞全文`,`Acceptance speech by ${name}`)],
     ['04.01','opening',t('讲话','Speeches'),t('评审委员会主席宣读颁授辞','Presentation address by the jury chair')],
@@ -151,7 +153,7 @@ export function issue(mode,hash) {
     register:()=>`<section class="i-library"><div class="i-width"><div class="i-book">
         <div class="i-kicker">${t('馆藏目录','Collection catalogue')} &nbsp; · &nbsp; ${r.code} / A</div><h1>${t('获奖者名录','Laureate register')}</h1><p>${t('数字馆藏','Digital collection')} &nbsp; 2022 – 2026</p>${link('notes',labels.notes)}</div>${markup('register',true)}</div></section>
         <section class="i-width i-section i-searchbox">${table()}</section>
-        <section class="i-width i-section i-feature i-original"><div class="i-frame"><img loading="lazy" src="assets/2022.png" alt="${t('2022 年原版证书','2022 diploma')}"></div><div>${title(`${r.code} / D / 2022`,t('2022 年授奖证书','The 2022 diploma'))}<p>${years[4].lead}</p><div class="i-actions">${diploma}${link('2022',t('年度条目','Annual entry'))}</div></div></section>
+        <section class="i-width i-section i-feature i-original"><div class="i-frame"><img loading="lazy" src="assets/diploma-2026.png" alt="${t('2026 年授奖证书','2026 diploma')}"></div><div>${title(`${r.code} / D / 2026`,t('2026 年授奖证书','The 2026 diploma'))}<p>${current.citation}</p><div class="i-actions">${diploma}${printDiploma}${link('2026',t('年度条目','Annual entry'))}</div></div></section>
         ${historySection()}${gallery()}
         ${chapter(t('参考资料','References'),t('档案使用说明','Using the archive'),questions())}`,
     media:()=>`<section class="i-width i-newslead"><div class="i-sectionname"><h1>${releases}</h1><span>${t('媒体资料','Media resources')} &nbsp; / &nbsp; 2026</span></div>
@@ -172,9 +174,9 @@ export function issue(mode,hash) {
   const announcement=a=>t(`${council}于 ${date(a.year)}宣布，决定将 ${a.year} 年度${prize}授予${name}。`,`On ${date(a.year)} the ${council} announced the award of ${r.prize[1]} ${a.year} to ${name}.`)
   const bulletin=a=>paper(general+' · '+serial(a.year),`<div class="i-dateline">${date(a.year)} &nbsp; / &nbsp; 10:00 UTC &nbsp; / &nbsp; ${nth(a.year)}</div>
     <p class="i-intro">${announcement(a)}</p><h2>${t('授奖词','Citation')}</h2><blockquote>“${a.citation}”</blockquote>
-    <h2>${a.title}</h2>${copy(a)}<div class="i-actions">${download(a.year)}${a.year==='2022'?diploma:link('archive',index)}</div>
+    <h2>${a.title}</h2>${copy(a)}<div class="i-actions">${download(a.year)}${a.year==='2022'?original:a===current?diploma+printDiploma:link('archive',index)}</div>
     <nav class="i-yearnav">${years.map(o=>`<a href="${href(o.year)}" ${o===a?'aria-current="page"':''}>${o.year}</a>`).join('')}</nav>`,a===current?['report','speech','archive','charter']:['archive','notes','charter'])
-  const event=createCeremony({en,t,tr,prize,name,medal,current,labels,nth,link,markup,chapter,newsroom,download,yearRows,paper,timeNote,href})
+  const event=createCeremony({en,t,tr,prize,name,medal,current,labels,nth,link,markup,chapter,newsroom,download,yearRows,paper,timeNote,href,diploma,printDiploma})
   const articles={
     ...event.pages,
     report:()=>paper(`${r.code}/J/26 &nbsp; · &nbsp; ${date()}`,`${markup('jury',true)}<h2>${current.title}</h2>${copy(current)}${reportText()}<h2>${t('终审决定','Resolution')}</h2><p>${announcement(current)}</p><blockquote>${current.citation}</blockquote>`,['2026','protocol','charter','opening']),
@@ -184,16 +186,20 @@ export function issue(mode,hash) {
     notes:()=>paper(`${t('档案室','Archives')} / 2026`,`${markup('register',true)}<h2>${t('收录范围','Coverage')}</h2>
       <p>${(woman?t('本目录覆盖自 2022 年创设以来的五届奖项。','The catalogue covers all five editions since the award was established in 2022.'):t('本奖设于 1893 年。线上逐年目录自 2022 年起开放。1994 至 2021 年的连续获奖记录归入沿革摘要，不设单独的线上公报。','Founded in 1893, the prize has a year-by-year online catalogue from 2022. Awards from 1994 to 2021 are summarised in the chronology. Separate bulletins for those years are outside this online collection.'))}</p>
       <h2>${t('著录规则','References')}</h2><p>${t(`以 ${serial(2026)} 为例，首段为奖项代码，中段为颁授年，末段为当年公报序号。证书另编入 D 类。每一年度的中文原文与英文译文归入同一条目。`,`In ${serial(2026)} the prize code is followed by the year of presentation and the sequence number of the communiqué. Diplomas are filed separately under D. Chinese and English texts share an entry.`)}</p>
-      <h2>${t('引用格式','Suggested citation')}</h2><p>${council} · ${headline(2026)} · ${serial(2026)} · ${date()}</p>${diploma}`,['archive','2022','charter']),
-    medal:()=>paper(`${t('馆藏','Collection')} / ${r.code} / D`,`${markup('council',true)}<h2>${medal}</h2><p>${tr(r.design)}</p>
-      <h2>${t('证书原件','Original diploma')}</h2><p>${years[4].lead}</p><button class="i-mat" data-diploma><img src="assets/2022.png" alt="${t('放大证书','Enlarge diploma')}"></button>${diploma}`,['2022','photos','notes']),
+      <h2>${t('引用格式','Suggested citation')}</h2><p>${council} · ${headline(2026)} · ${serial(2026)} · ${date()}</p><div class="i-actions">${diploma}${link('2022',t('2022 年馆藏','Collection of 2022'))}</div>`,['archive','2022','charter']),
+    medal:()=>paper(`${t('馆藏','Collection')} / ${r.code} / D / 2026`,`
+      <div class="i-dateline">${name} &nbsp; · &nbsp; ${date()} &nbsp; · &nbsp; ${nth(2026)}</div>
+      <button class="i-mat" data-diploma="2026"><img src="assets/diploma-2026.png" alt="${t('放大 2026 年授奖证书','Enlarge the 2026 diploma')}"></button>
+      <div class="i-actions">${diploma}${printDiploma}</div>
+      <h2>${t('授奖词','Citation')}</h2><p>${current.citation}</p>
+      <h2>${medal}</h2>${markup('council')}<p>${tr(r.design)}</p>`,['2026','film','notes','archive']),
     press:()=>`<div class="i-width i-page"><div class="i-crumb">${link('',descriptions[mode])} / 2026</div><h1>${releases}</h1>${newsroom()}${releaseBar()}</div>${chapter(t('图库','Image library'),labels.photos,photoSet(['media','gala','council'])+link('photos',t('查看全部','View all')))}${chapter(t('出版规范','Editorial guide'),t('资料引用','Using the material'),questions(),'i-split')}`,
     photos:()=>`<div class="i-width i-page"><div class="i-crumb">${link('press',releases)} / 2026</div><h1>${labels.photos}</h1>
       <p>${t('引用请保留图片编号及图注。','Please retain the reference and caption when reproducing a photograph.')}</p>${photoSet()}<div class="i-actions">${link('album',labels.album)}${link('press',releases)}</div></div>`
   }
   const body=record?bulletin(record):page?articles[page]():view[mode]()
   const empty=t('没有匹配记录，请尝试姓名、年份或编号。','No results. Try a name, year or reference number.')
-  const entries=[...years.map(a=>[a.year,headline(a.year),serial(a.year)+' '+a.title+' '+a.citation+' '+r.name.join(' ')]),...Object.entries(labels).map(([id,label])=>[id,label,({report:current.lead,programme:hall,speech:name+' '+tr(evening.speechTitle),album:hall,music:tr(evening.work),dossier:tr(evening.feature),medal,press:releases,protocol:stages.map(a=>a[1]).join(' '),charter:rules.map(a=>a[0]).join(' '),archive:index})[id]||''])]
+  const entries=[...years.map(a=>[a.year,headline(a.year),serial(a.year)+' '+a.title+' '+a.citation+' '+r.name.join(' ')]),...Object.entries(labels).map(([id,label])=>[id,label,({report:current.lead,programme:hall,speech:name+' '+tr(evening.speechTitle),film:name+' '+hall+' MP4 2026 '+t('视频 领奖 致辞','film video presentation speech'),album:hall,music:tr(evening.work),dossier:tr(evening.feature),medal:medal+' '+r.code+'/D/2026 '+name,press:releases,protocol:stages.map(a=>a[1]).join(' '),charter:rules.map(a=>a[0]).join(' '),archive:index})[id]||''])]
   const search=`<h2 id="dialog-title">${t('站内检索','Search the site')}</h2><label class="i-input">${lens}<input type="search" placeholder="${query}" aria-label="${query}"></label><div class="i-hits">${entries.map(([id,label])=>link(id,label,'i-related')).join('')}</div><p role="status" hidden>${empty}</p>`
   const pdfData=y=>{
     const a=years.find(o=>o.year===y)
@@ -243,7 +249,13 @@ export function institute(mode){
     $$('[data-type]',stage).forEach(a=>a.hidden=!!b.dataset.filter&&a.dataset.type!==b.dataset.filter)
   })
   $$('[data-diploma]',stage).forEach(b=>b.onclick=()=>{
-    show(`<h2 id="dialog-title">${t('2022 年证书原件','Original diploma · 2022')}</h2><img src="assets/2022.png" alt="${model.prize}"><footer><a class="dialog-action" href="assets/2022.png" download="${r.code}-D-2022.png">${t('保存证书','Save diploma')} · PNG</a></footer>`,'paperwork')
+    const archived=b.dataset.diploma==='2022'
+    const year=archived?'2022':'2026'
+    const png=archived?'assets/2022.png':'assets/diploma-2026.png'
+    const pdf=archived?'':`<a class="dialog-action" href="assets/diploma-2026.pdf" download="${r.code}-D-2026.pdf">${t('打印版','Print edition')} · PDF</a>`
+    show(`<h2 id="dialog-title">${t('授奖证书','Diploma')} · ${year}</h2>
+      <a href="${png}" target="_blank" rel="noopener"><img src="${png}" alt="${model.prize} · ${year}"></a>
+      <footer>${pdf}<a class="dialog-action" href="${png}" download="${r.code}-D-${year}.png">${t('保存图片','Save image')} · PNG</a></footer>`,'paperwork')
   })
   $$('[data-bulletin]',stage).forEach(b=>b.onclick=()=>{
     try{saveBulletin(model.pdfData(b.dataset.bulletin))}

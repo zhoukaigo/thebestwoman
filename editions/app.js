@@ -12,7 +12,7 @@ import {stars} from './stars.js'
 import {capsule} from './capsule.js'
 
 start('THE BEST WOMAN','https://thebestwoman.top/',[
-  {id:'gala',title:'年度颁授典礼',desc:'配乐影集、评审档案与双语纪念册',alt:'Award ceremony',altDesc:'Photo essay, jury file and ceremony book',mount:()=>institute('gala'),color:'#191833',art:'jpg',pos:'50%'},
+  {id:'gala',title:'年度颁授典礼',desc:'颁奖视频、获奖感言与年度证书',alt:'Award ceremony',altDesc:'Film, acceptance speech and diploma',mount:()=>institute('gala'),color:'#191833',art:'jpg',pos:'50%'},
   {id:'council',title:'理事会公告',desc:'年度决定、授奖词及奖项沿革',alt:'Prize council',altDesc:'Announcement, citation and prize history',mount:()=>institute('council'),color:'#581129',art:'jpg',pos:'83%'},
   {id:'jury',title:'评审委员会年报',desc:'调阅评委意见与审议日程',alt:'Jury review',altDesc:'Findings, resolutions and voting procedure',mount:()=>institute('jury'),color:'#f5f8f2',art:'jpg',pos:'50%'},
   {id:'register',title:'数字档案馆',desc:'检索历届名录与原始证书',alt:'Digital archive',altDesc:'Annual files and the original diploma',mount:()=>institute('register'),color:'#fcfaf4',art:'jpg',pos:'50%'},
